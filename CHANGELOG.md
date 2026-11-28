@@ -1,6 +1,14 @@
 # Changelog
 
-## Sin publicar
+## 1.3.0 — 2026-11-28
+
+- Nueva marca **IfuruCode**, con el símbolo de IFL · イフル en las guías y la
+  mascota conservada; los comandos y rutas técnicas siguen siendo compatibles.
+- Paneles: `Espacio a a` muestra u oculta el agente y `Espacio t t` la consola,
+  conservando los procesos. Añadido un mapa visual y capturas actualizadas.
+- Guía de Pi y Jarvis para el alumnado y asistente opcional de arranque limpio.
+- ESLint, plantillas React Router y ejecución de archivos `.http` integrados.
+- Selector visual ampliado a diez temas.
 
 - Chuleta ampliada (`F1` → `c`): la copia descargada se renueva cada 7 días y,
   sin Internet, se abre la anterior. Se sustituye el antiguo aviso de revisión

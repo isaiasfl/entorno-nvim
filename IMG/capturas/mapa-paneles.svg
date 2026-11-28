@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 900" role="img" aria-labelledby="titulo descripcion">
+<title id="titulo">IfuruCode: paneles y atajos</title>
+<desc id="descripcion">El editor ocupa el área principal; el agente está a la derecha y la consola abajo. Espacio a a oculta o muestra el agente y espacio t t oculta o muestra la consola. Ctrl a seguido de n, a o t cambia el foco.</desc>
+<rect width="1400" height="900" rx="28" fill="#101c20"/>
+<text x="70" y="92" fill="#e9f0e9" font-family="sans-serif" font-size="48" font-weight="700">IfuruCode · tu espacio de trabajo</text>
+<text x="72" y="140" fill="#a8b9b0" font-family="sans-serif" font-size="25">Tres paneles, los controles que necesitas.</text>
+<rect x="70" y="195" width="1260" height="450" rx="16" fill="#243c3b"/>
+<rect x="78" y="203" width="790" height="292" rx="10" fill="#192333"/>
+<rect x="876" y="203" width="446" height="292" rx="10" fill="#142d2b"/>
+<rect x="78" y="503" width="1244" height="134" rx="10" fill="#172d29"/>
+<text x="112" y="255" fill="#97cfce" font-family="sans-serif" font-size="23" font-weight="700">01 · EDITOR</text>
+<text x="112" y="318" fill="#e6e9df" font-family="sans-serif" font-size="29" font-weight="700">Tu código y tus archivos</text>
+<text x="112" y="365" fill="#a7b8b3" font-family="sans-serif" font-size="22">Edita, selecciona y prepara preguntas.</text>
+<text x="910" y="255" fill="#f2c774" font-family="sans-serif" font-size="23" font-weight="700">02 · AGENTE IA</text>
+<text x="910" y="318" fill="#e6e9df" font-family="sans-serif" font-size="29" font-weight="700">Pregunta a Pi</text>
+<text x="910" y="365" fill="#a7b8b3" font-family="sans-serif" font-size="22">Explicaciones, pistas y ayuda.</text>
+<rect x="910" y="410" width="346" height="54" rx="10" fill="#35594f"/>
+<text x="930" y="445" fill="#edf4e4" font-family="sans-serif" font-size="24" font-weight="700">Espacio  a  a   ·   ocultar / mostrar</text>
+<text x="112" y="548" fill="#b5d68f" font-family="sans-serif" font-size="23" font-weight="700">03 · CONSOLA</text>
+<text x="112" y="595" fill="#e6e9df" font-family="sans-serif" font-size="25">Ejecuta comandos y mantén tus procesos activos.</text>
+<rect x="905" y="552" width="350" height="54" rx="10" fill="#35594f"/>
+<text x="924" y="587" fill="#edf4e4" font-family="sans-serif" font-size="24" font-weight="700">Espacio  t  t   ·   ocultar / mostrar</text>
+<text x="70" y="716" fill="#e9f0e9" font-family="sans-serif" font-size="27" font-weight="700">Moverse entre paneles</text>
+<text x="70" y="765" fill="#a8b9b0" font-family="sans-serif" font-size="23">Ctrl+a, suelta y pulsa:</text>
+<text x="360" y="765" fill="#a2d9d6" font-family="sans-serif" font-size="23" font-weight="700">n  editor</text>
+<text x="540" y="765" fill="#f2c774" font-family="sans-serif" font-size="23" font-weight="700">a  agente</text>
+<text x="745" y="765" fill="#b5d68f" font-family="sans-serif" font-size="23" font-weight="700">t  consola</text>
+<text x="70" y="833" fill="#a8b9b0" font-family="sans-serif" font-size="22">Los atajos Espacio se usan en modo normal de Neovim y requieren tmux.</text>
+</svg>

@@ -65,9 +65,9 @@ instalación, enlaces, bloques de comandos, atajos e incidencias.
 
 ## Vista rápida
 
-![Captura anterior de la bienvenida, antes del cambio de marca](IMG/capturas/entorno-bienvenida.png)
+![Bienvenida de IfuruCode con su mascota y menú](IMG/capturas/entorno-bienvenida.png)
 
-*Captura anterior de la bienvenida; pendiente de renovar con la marca IfuruCode.*
+*La bienvenida de IfuruCode: mascota, versión, perfil y accesos directos.*
 
 ![El editor con el árbol a la izquierda y un archivo TypeScript abierto](IMG/capturas/entorno-editor.png)
 
@@ -78,6 +78,16 @@ instalación, enlaces, bloques de comandos, atajos e incidencias.
 *Agentes CLI dentro del editor: Codex, OpenCode, Claude, Pi y una consola, cada
 uno en su panel. Es opcional: el perfil de alumnado no instala agentes ni pide
 credenciales.*
+
+### Los paneles de IfuruCode
+
+![Mapa de los paneles y atajos de IfuruCode](IMG/capturas/mapa-paneles.svg)
+
+En modo normal de Neovim, `Espacio a a` muestra u oculta el agente y
+`Espacio t t` muestra u oculta la consola sin cerrar sus procesos. Para cambiar
+el foco, pulse `Ctrl+a`, suelte y pulse `n` (editor), `a` (agente) o `t`
+(consola). Los paneles requieren tmux; el agente debe estar habilitado con
+`--ia`.
 
 ## Alumnado: empiece aquí
 
