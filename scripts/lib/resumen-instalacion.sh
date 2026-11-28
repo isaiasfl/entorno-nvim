@@ -25,10 +25,10 @@ entorno_banner() {
  ▀▀ ██▄▄▄▄▄▄▄▄▄▄▄▄██ ▀▀
     ▀██████████████▀
 
-           i f u r u
+          IfuruCode
 IFURU
   printf '%s\n' "$entorno_color_reset"
-  printf 'by IFL · entorno-nvim v%s | %s\n' "$(entorno_version_repo)" "$1"
+  printf 'by IFL · IfuruCode v%s | %s\n' "$(entorno_version_repo)" "$1"
   printf '%s\n\n' 'Neovim · Node · LSP · tmux · búsqueda · Git'
 }
 entorno_confirmar_inicio() {

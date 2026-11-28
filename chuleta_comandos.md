@@ -1,6 +1,8 @@
-<img src="IMG/logo.png" alt="entorno-nvim · IFL" width="560">
+<img src="IMG/ifuru.png" alt="Mascota de IfuruCode" width="120">
 
-# Chuleta de comandos: entorno IFL, tmux y Neovim
+**IfuruCode · IFL · イフル**
+
+# Chuleta de comandos: IfuruCode, tmux y Neovim
 
 Guía básica para trabajar con los perfiles DWEC y Sistemas Informáticos. En los
 atajos escritos como `Ctrl-a d`, pulse primero `Ctrl+a`, suelte las teclas y

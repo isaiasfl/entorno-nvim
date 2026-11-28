@@ -1,19 +1,19 @@
 # Identidad visual
 
-**IFL** se escribe en japonés **イフル**, «Ifuru»: el nombre de la mascota.
+**IfuruCode** es la marca del entorno. La mascota lleva un guiño a las
+iniciales **IFL**, representadas fonéticamente en japonés como **イフル**.
 
-El README abre con **Ifuru** en [IMG/ifuru.png](../IMG/ifuru.png), la mascota
-del proyecto (origen: `logo_new3.png`), a 420 px y sin metadatos. El wordmark
-verde anterior sigue disponible para materiales docentes.
+La mascota se conserva en [IMG/ifuru.png](../IMG/ifuru.png). El logotipo
+anterior [IMG/logo.png](../IMG/logo.png) queda conservado como recurso histórico;
+representa la identidad visual anterior, no la marca vigente.
 
-El logo de entorno-nvim se conserva en [IMG/logo.png](../IMG/logo.png):
-PNG de 1800 × 447 píxeles con canal alfa real. Se utiliza en el README,
-las chuletas, la guía de alumnado, la referencia de teclas y el fragmento Moodle.
-El nombre oficial para repositorio y comandos sigue siendo `entorno-nvim`.
+El repositorio y los comandos existentes mantienen sus nombres técnicos
+`entorno-nvim`, `entorno-dev` y `:IFL` para conservar la compatibilidad.
+Las capturas anteriores se conservan identificadas como tales hasta renovarlas.
 
 ## Presentaciones y otros materiales
 
-Inserte `IMG/logo.png` como imagen en PowerPoint, LibreOffice Impress o Google
+Inserte `IMG/ifuru.png` como imagen en PowerPoint, LibreOffice Impress o Google
 Slides y conserve sus proporciones. Funciona como cabecera de portada o firma
 al pie; no lo estire ni lo use como fondo de las diapositivas. Para impresión,
 use un fondo claro; en fondos oscuros, los tonos azul petróleo tienen menos
@@ -25,15 +25,12 @@ El símbolo cuadrado para iconos todavía no es un archivo independiente.
 
 ## Moodle
 
-El fragmento HTML referencia el logo publicado de la versión 1.1.0. Si el
-centro no permite imágenes externas, suba `IMG/logo.png` al editor de Moodle
-y sustituya el atributo `src` por la URL del archivo subido. No copie una ruta
-local de su ordenador. El fondo blanco de la tarjeta garantiza contraste.
+El fragmento HTML utiliza la marca IfuruCode en texto y no depende de una imagen externa para mostrarla.
 
 ## Terminal
 
-El instalador muestra la misma cabeza de Ifuru en bloques Unicode que la
-bienvenida, con la versión del repositorio (`by IFL · entorno-nvim vX.Y.Z`) y
+El instalador muestra la misma mascota de IfuruCode en bloques Unicode que la
+bienvenida, con la versión del repositorio (`by IFL · IfuruCode vX.Y.Z`) y
 la modalidad. No depende de Nerd Font ni de soporte gráfico; el logo PNG no
 sustituye esa cabecera.
 

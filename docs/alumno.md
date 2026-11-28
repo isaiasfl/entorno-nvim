@@ -1,4 +1,6 @@
-<img src="../IMG/logo.png" alt="entorno-nvim · IFL" width="560">
+<img src="../IMG/ifuru.png" alt="Mascota de IfuruCode" width="120">
+
+**IfuruCode · IFL · イフル**
 
 # Guía del alumno
 

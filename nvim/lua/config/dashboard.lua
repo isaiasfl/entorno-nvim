@@ -3,7 +3,7 @@ local M = {}
 local namespace = vim.api.nvim_create_namespace("ifl_dashboard")
 local window_options = {}
 
--- Cabeza de Ifuru: casco, auriculares a los lados y visor con ojos y sonrisa.
+-- Mascota de IfuruCode: casco, auriculares a los lados y visor con ojos y sonrisa.
 local logo = {
   "     ▄▄████████▄▄     ",
   "   ▄██████████████▄   ",
@@ -13,7 +13,7 @@ local logo = {
   "▀▀ ██▄▄▄▄▄▄▄▄▄▄▄▄██ ▀▀",
   "   ▀██████████████▀   ",
   "",
-  "      i f u r u       ",
+  "      IfuruCode       ",
 }
 
 -- Tramos en naranja por fila, en columnas {inicio, fin}: auriculares y cara.

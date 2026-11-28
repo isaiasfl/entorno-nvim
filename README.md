@@ -1,10 +1,10 @@
 <p align="center">
-  <img src="IMG/ifuru.png" alt="Ifuru, la mascota de entorno-nvim" width="190">
+  <img src="IMG/ifuru.png" alt="Mascota de IfuruCode" width="190">
 </p>
 
-<h1 align="center">entorno-nvim</h1>
+<h1 align="center">IfuruCode</h1>
 
-<p align="center"><strong>Ifuru</strong> · IFL → イフル</p>
+<p align="center"><strong>IFL</strong> · イフル</p>
 
 <p align="center"><em>Neovim de Isaías: desarrollo, docencia y Markdown/PDF.</em></p>
 
@@ -65,9 +65,9 @@ instalación, enlaces, bloques de comandos, atajos e incidencias.
 
 ## Vista rápida
 
-![Bienvenida de entorno-nvim: la mascota Ifuru, la versión y el menú de acciones](IMG/capturas/entorno-bienvenida.png)
+![Captura anterior de la bienvenida, antes del cambio de marca](IMG/capturas/entorno-bienvenida.png)
 
-*La bienvenida: mascota, versión, perfil y accesos directos.*
+*Captura anterior de la bienvenida; pendiente de renovar con la marca IfuruCode.*
 
 ![El editor con el árbol a la izquierda y un archivo TypeScript abierto](IMG/capturas/entorno-editor.png)
 
@@ -309,11 +309,9 @@ modifica nada fuera del repositorio.
 
 ## Qué es
 
-![Logotipo de entorno-nvim: las letras IFL](IMG/logo.png)
+**IfuruCode** es el nombre del entorno. La mascota conserva el guiño **IFL · イフル**.
 
-*Nuestra mascota **Ifuru**: las letras IFL, escritas en japonés.*
-
-`entorno-nvim` es una configuración de Neovim y tmux comprensible, versionada y
+**IfuruCode** es una configuración de Neovim y tmux comprensible, versionada y
 reversible para programación, docencia y documentos Markdown. La versión actual
 figura en `VERSION` y en la portada del editor; la referencia probada es Debian
 13 con Neovim 0.12.4.

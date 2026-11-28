@@ -49,8 +49,8 @@ solo cuando se pulsa su acción.
 
 ## Diseño y mantenimiento
 
-El logo es la cabeza de Ifuru en bloques Unicode, con casco crema, auriculares
-y cara en naranja y el nombre «ifuru» debajo. Menú con iconos a
+El logo es la mascota de IfuruCode en bloques Unicode, con casco crema, auriculares
+y cara en naranja y el nombre «IfuruCode» debajo. Menú con iconos a
 la izquierda y teclas alineadas a la derecha, acentos salvia/amarillo y mayor
 separación vertical desde 38 filas. Con menos de 28 filas se oculta el logo
 para conservar todas las acciones. Los iconos requieren Nerd Font; con

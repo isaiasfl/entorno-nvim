@@ -2,7 +2,7 @@
 
 Aquí van las capturas propias del editor en funcionamiento.
 
-- `entorno-bienvenida.png`: bienvenida con la mascota, la versión y el menú.
+- `entorno-bienvenida.png`: captura anterior al cambio de marca; pendiente de renovar.
 - `entorno-editor.png`: editor con el árbol y un archivo TypeScript.
 - `entorno-agentes.png`: panel de agentes del perfil de profesor.
 - Formato recomendado: PNG, 1400-1600 px de ancho, sin datos personales
