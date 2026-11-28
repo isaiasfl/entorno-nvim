@@ -63,6 +63,25 @@ instalador del entorno. Si falla por permisos o `pi` sigue sin encontrarse, no
 repitas el comando con `sudo`: consulta al profesor. La instalación con npm y
 la versión de Node de cada equipo todavía deben probarse en el aula.
 
+### Arranque limpio de Pi (opcional)
+
+Para ocultar la cabecera y la lista de recursos al abrir Pi, ejecuta una vez
+este asistente desde tu copia de `entorno-nvim`:
+
+```bash
+cd ~/entorno-nvim
+python3 scripts/configurar-pi-limpio.py
+```
+
+Añade `quietStartup: true` a la configuración personal de Pi y guarda una copia
+fechada si el archivo ya existía. No cambia modelos ni claves. Si tu copia del
+entorno está en otra carpeta, entra en esa carpeta en lugar de `~/entorno-nvim`.
+Cierra Pi y vuelve a seleccionarlo para aplicar el ajuste. Para deshacerlo,
+cambia `quietStartup` a `false` en `~/.pi/agent/settings.json` o restaura la
+copia indicada por el asistente. Pi sigue pudiendo mostrar avisos o errores.
+Este ajuste se ha comprobado de forma aislada; la apariencia real en el equipo
+del alumno queda pendiente de comprobar.
+
 ## 3. Configurar Jarvis una sola vez
 
 Pi guarda los modelos personalizados en `~/.pi/agent/models.json`. Antes de
