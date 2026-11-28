@@ -143,6 +143,25 @@ map("n", "<C-l>", "<C-w>l", { desc = "Ventana derecha" })
 
 -- Espacio t: operaciones de texto. Cada opción indica su tecla nativa entre
 -- paréntesis para que se aprenda; ambas formas funcionan igual.
+map("n", "<leader>tt", function()
+  if not vim.env.TMUX or vim.env.TMUX == "" then
+    vim.notify("La consola necesita una sesión tmux", vim.log.levels.WARN)
+    return
+  end
+  local script = vim.fs.joinpath(require("config.paths").repository(), "scripts", "tmux-toggle-terminal.sh")
+  if vim.fn.executable(script) ~= 1 then
+    vim.notify("No se encuentra el control de la consola", vim.log.levels.ERROR)
+    return
+  end
+  vim.system({ script }, { text = true }, function(result)
+    if result.code ~= 0 then
+      vim.schedule(function()
+        vim.notify(vim.trim(result.stderr or ""), vim.log.levels.ERROR)
+      end)
+    end
+  end)
+end, { desc = "Mostrar u ocultar consola" })
+
 map("n", "<leader>td", "yyp", { desc = "Duplicar línea (yyp)" })
 map("n", "<leader>tx", "dd", { desc = "Borrar línea (dd)" })
 map("n", "<leader>ty", "yy", { desc = "Copiar línea (yy)" })

@@ -30,6 +30,7 @@ function M.setup()
       "",
       "EDICIÓN",
       "Espacio t  Texto: duplicar, borrar, copiar, mover, comentar",
+      "Espacio tt Mostrar u ocultar la consola (tmux)",
       "Ctrl+/     Comentar línea o selección (como VS Code)",
       "gcc / gc   Comentar línea / selección visual (v o V)",
       "Alt+Shift+j/k  Mover línea o selección abajo / arriba",

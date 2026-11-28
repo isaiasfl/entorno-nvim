@@ -642,6 +642,7 @@ la distribución Linux. No es necesario para ejecutar Neovim.
 | `<leader>mr` / `<leader>md` | Leer Markdown con mdcat / elegir documentación |
 | `<leader>mp` / `<leader>mv` | Generar PDF / generar y visualizar |
 | `<leader>aa` / `Ctrl-a A` | Mostrar u ocultar el panel IA sin cerrar el agente |
+| `<leader>tt` | Mostrar u ocultar la consola sin cerrar su proceso |
 | `<leader>ac` | Enviar contexto al agente (ejecuta con Enter y mantiene el foco en el editor) |
 | `<leader>ut` | Elegir entre 10 temas visuales |
 | `gd`, `grr`, `grn`, `K` | Definición, referencias, rename y hover LSP |

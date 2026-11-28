@@ -142,6 +142,7 @@ Estas teclas sueltas solo tienen este significado en el inicio IFL:
 | `Espacio l j` | Normal con LSP JS/TS | Generar documentación de la función |
 | `Espacio m p` / `Espacio m v` | Normal, profesor | PDF / PDF y visor |
 | `Espacio a c` | Normal o visual, IA activa | Preparar contexto y petición para el agente |
+| `Espacio t t` | Normal, con tmux | Mostrar u ocultar la consola sin cerrar su proceso |
 | `jk` | Inserción | Volver a normal; escribir las dos letras seguidas |
 | `Ctrl+h/j/k/l` | Normal | Ventana del editor izquierda/abajo/arriba/derecha |
 | `Alt+Shift+j/k` | Normal o visual | Mover línea/selección abajo/arriba, Linux |

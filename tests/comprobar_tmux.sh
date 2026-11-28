@@ -879,6 +879,17 @@ wait_for_process tee "$AGENT_PANE"
   fail "el lanzador no declaro el proceso tee"
 
 # Toggle del panel IA (ocultar sin cerrar proceso y volver a mostrar).
+# Alternar la consola conserva su proceso y no altera el panel del agente.
+TERMINAL_TOGGLE="$PROJECT_ROOT/scripts/tmux-toggle-terminal.sh"
+[ -x "$TERMINAL_TOGGLE" ] || fail "falta el control de consola"
+terminal_process=$(tmux_test display-message -p -t "$TERMINAL_PANE" '#{pane_pid}')
+TMUX=test TMUX_PANE="$EDITOR_PANE" ENTORNO_TMUX_SOCKET="$SOCKET" "$TERMINAL_TOGGLE" "$EDITOR_PANE" >/dev/null
+[ "$(tmux_test list-panes -t "=$SESSION:1" | wc -l)" -eq 2 ] || fail "toggle no oculto consola"
+[ "$(tmux_test display-message -p -t "$TERMINAL_PANE" '#{pane_pid}')" = "$terminal_process" ] || fail "toggle interrumpio consola"
+TMUX=test TMUX_PANE="$EDITOR_PANE" ENTORNO_TMUX_SOCKET="$SOCKET" "$TERMINAL_TOGGLE" "$EDITOR_PANE" >/dev/null
+[ "$(tmux_test list-panes -t "=$SESSION:1" | wc -l)" -eq 3 ] || fail "toggle no restauro consola"
+[ "$(tmux_test display-message -p -t "$TERMINAL_PANE" '#{pane_pid}')" = "$terminal_process" ] || fail "restaurar consola interrumpio proceso"
+
 TOGGLE_SCRIPT="$PROJECT_ROOT/scripts/tmux-toggle-agente.sh"
 [ -x "$TOGGLE_SCRIPT" ] || fail "falta el script ejecutable tmux-toggle-agente.sh"
 TMUX=test TMUX_PANE="$EDITOR_PANE" ENTORNO_TMUX_SOCKET="$SOCKET" "$TOGGLE_SCRIPT" "$EDITOR_PANE" >/dev/null
