@@ -170,7 +170,7 @@ local function avisar_una_vez()
 
   vim.schedule(function()
     vim.notify(
-      "Si ve cuadros en vez de iconos, su terminal no tiene Nerd Font.\nEscriba :EntornoIconos y mantenga los iconos o pase a texto.",
+      "¿Ve cuadros en vez de iconos? Escriba :EntornoIconos 0",
       vim.log.levels.INFO
     )
   end)
