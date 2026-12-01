@@ -282,7 +282,6 @@ La lista completa está en [guia-completa-teclas.md](guia-completa-teclas.md).
 
 ## 5. Solución de problemas
 
-### Iconos de la terminal
 ### Aparece `ruff_lsp is deprecated`
 
 Es un aviso del servidor antiguo de Ruff, no de este entorno. `ruff-lsp` fue
@@ -298,6 +297,7 @@ Si aparece, cierre el editor y ejecute:
 Deja `ruff` verificado en `.tools/` y el aviso desaparece. Si tenía `ruff-lsp`
 instalado con `pip`, puede desinstalarlo: ya no se usa.
 
+### Iconos de la terminal
 
 Si en el menú, en el árbol de archivos o en la barra inferior ves cuadros,
 huecos o signos raros en lugar de iconos, **no está roto**: falta una fuente
