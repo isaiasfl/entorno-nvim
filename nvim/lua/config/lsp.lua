@@ -155,6 +155,21 @@ function M.tailwind_root(bufnr, on_dir)
 
   if css_evidence then
     on_dir(css_root or vim.fs.dirname(filename))
+    return
+  end
+
+  -- Sin package.json (Tailwind v4 solo con @import en un CSS): el servidor trae
+  -- su propio Tailwind, basta con encontrar ese CSS en la carpeta del proyecto.
+  -- shortcut: solo CSS junto al archivo o en una subcarpeta directa (css/,
+  -- styles/...); mas profundo mezclaria ejercicios de una carpeta superior.
+  local candidate = vim.fs.dirname(filename)
+  local found = vim.list_extend(vim.fn.glob(candidate .. "/*.css", false, true), vim.fn.glob(candidate .. "/*/*.css", false, true))
+  for _, path in ipairs(found) do
+    local ok, lines = pcall(vim.fn.readfile, path)
+    if ok and content_uses_tailwind_css(table.concat(lines, "\n")) then
+      on_dir(candidate)
+      return
+    end
   end
 end
 
