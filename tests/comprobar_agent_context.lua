@@ -122,7 +122,7 @@ local function run()
   assert(normal_capture:find('"file":"tests/fixtures/agent-context/ejemplo.lua"', 1, true), "falta el archivo")
   assert(normal_capture:find('"position":', 1, true), "falta la posicion")
   assert(not normal_capture:find('"selection":', 1, true), "el modo normal incluyo contenido")
-  assert(#context_files() == 0, "quedo un temporal tras enviar contexto normal")
+  assert(vim.wait(3000, function() return #context_files() == 0 end, 50), "quedo un temporal tras enviar contexto normal")
   assert(vim.fn.getfperm(runtime_context) == "rwx------", "el directorio de contexto no tiene permisos 0700")
   tmux({ "send-keys", "-t", agent_pane, "Enter" })
 
@@ -155,7 +155,7 @@ local function run()
   local block_capture = tmux({ "capture-pane", "-p", "-J", "-S", "-", "-t", agent_pane })
   assert(block_capture:find('loca\\nloca\\nprin', 1, true), "seleccion en bloque incorrecta")
   vim.cmd("normal! \27")
-  assert(#context_files() == 0, "quedo un temporal tras las selecciones visuales")
+  assert(vim.wait(3000, function() return #context_files() == 0 end, 50), "quedo un temporal tras las selecciones visuales")
 
   notifications = {}
   vim.env.ENTORNO_AGENT_CONTEXT_MAX_BYTES = "80"
