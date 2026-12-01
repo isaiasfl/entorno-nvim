@@ -91,5 +91,7 @@ if ! command -v entorno-dev >/dev/null 2>&1 && [ -x "$HOME/.local/bin/entorno-de
   # La entrada debe ser el terminal: heredando la tuberia de `curl`, bash
   # arrancaria no interactivo y no leeria ~/.bashrc. El PATH se pasa ademas de
   # forma explicita para no depender de los archivos de inicio del shell.
+  # En HOME, no en el repo: ahi entorno-dev se niega a abrir el entorno.
+  cd "$HOME"
   exec env PATH="$HOME/.local/bin:$PATH" "$nueva" -l <"$ENTRADA"
 fi

@@ -25,4 +25,5 @@ fi
 # restore respeta lazy-lock.json; no actualiza las revisiones fijadas.
 printf '%s\n' "Descargando plugins de GitHub (puede tardar unos minutos)..."
 # Sin terminal visible, git no debe esperar credenciales que nadie puede escribir.
-GIT_TERMINAL_PROMPT=0 ENTORNO_INSTALL_PLUGINS=1 "$SCRIPT_DIR/arrancar.sh" --headless "+Lazy! restore" "+qa"
+GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=advice.detachedHead GIT_CONFIG_VALUE_0=false \
+  GIT_TERMINAL_PROMPT=0 ENTORNO_INSTALL_PLUGINS=1 "$SCRIPT_DIR/arrancar.sh" --headless "+Lazy! restore" "+qa"
