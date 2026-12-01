@@ -145,7 +145,7 @@ local expected_schemes = {
   -- canonico del colorscheme aplicado como "kanagawa".
   kanagawa = "kanagawa",
   gruvbox = "gruvbox", rosepine = "rose-pine", everforest = "everforest",
-  nightfox = "nightfox", github = "github_dark", onedark = "onedark", vscode = "vscode",
+  nightfox = "nightfox", onedark = "onedark", vscode = "vscode",
 }
 for _, id in ipairs(theme.order) do
   assert(theme.apply(id) == id, "no se pudo aplicar " .. id)

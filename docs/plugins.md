@@ -37,7 +37,7 @@ depuración. Tree-sitter y LSP se documentan por separado en
 | folke/tokyonight.nvim | Directa | Tokyo Night, variante `night` |
 | rebelot/kanagawa.nvim | Directa | Kanagawa, variante `wave` |
 | ellisonleao/gruvbox.nvim, rose-pine/neovim, neanias/everforest-nvim | Directas | Paletas Gruvbox, Rosé Pine y Everforest |
-| EdenEast/nightfox.nvim, projekt0n/github-nvim-theme | Directas | Paletas Nightfox y GitHub |
+| EdenEast/nightfox.nvim | Directa | Paleta Nightfox |
 | navarasu/onedark.nvim, Mofiqul/vscode.nvim | Directas | Paletas One Dark y VS Code |
 | mini.nvim | Directa | Proporciona únicamente el módulo `mini.pairs` |
 | nvim-ts-autotag | Directa | Gestiona pares de etiquetas mediante Tree-sitter |

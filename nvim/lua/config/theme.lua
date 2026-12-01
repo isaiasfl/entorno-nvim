@@ -23,12 +23,11 @@ local themes = {
   rosepine = { label = "Rosé Pine", plugin = "rose-pine", colorscheme = "rose-pine" },
   everforest = { label = "Everforest Dark", plugin = "everforest-nvim", colorscheme = "everforest" },
   nightfox = { label = "Nightfox", plugin = "nightfox.nvim", colorscheme = "nightfox" },
-  github = { label = "GitHub Dark", plugin = "github-nvim-theme", colorscheme = "github_dark" },
   onedark = { label = "One Dark", plugin = "onedark.nvim", colorscheme = "onedark" },
   vscode = { label = "VS Code Dark", plugin = "vscode.nvim", colorscheme = "vscode" },
 }
 
-local order = { "catppuccin", "tokyo", "kanagawa", "gruvbox", "rosepine", "everforest", "nightfox", "github", "onedark", "vscode" }
+local order = { "catppuccin", "tokyo", "kanagawa", "gruvbox", "rosepine", "everforest", "nightfox", "onedark", "vscode" }
 
 function M.state_path()
   local override = vim.env.ENTORNO_NVIM_THEME_STATE
