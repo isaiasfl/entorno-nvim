@@ -674,11 +674,29 @@ no un DLP. El compilador PDF solo está diseñado para Markdown propio y fiable.
 
 ## Actualización
 
-Actualizar una versión fijada exige revisar origen, checksum o lockfile,
+Alumnado: repita el comando de instalación; si `~/entorno-nvim` ya existe, lo
+actualiza (equivale a `cd ~/entorno-nvim && ./scripts/actualizar.sh`). Si avisa
+de archivos modificados: `cd ~/entorno-nvim && git restore .` y repita.
+
+Mantenimiento: actualizar una versión fijada exige revisar origen, checksum o lockfile,
 ejecutar `./scripts/comprobar.sh` y revisar el diff antes de confirmar. No hay
 actualizaciones automáticas de plugins, parsers ni LSP.
 
 ## Desinstalación
+
+Todo el entorno (Neovim, Node, plugins, LSP, caché) vive dentro de
+`~/entorno-nvim`; sus proyectos están fuera y no se tocan. Para eliminarlo:
+
+```sh
+tmux -L entorno-nvim kill-server 2>/dev/null   # cierra sesiones abiertas
+rm -rf ~/entorno-nvim                          # el entorno completo
+rm -f ~/.local/bin/entorno-dev                 # el comando
+```
+
+Opcional: quitar de `~/.bashrc` (o `~/.zshrc`) la línea del PATH con
+`.local/bin` que añadió el instalador; antes de cambiarlo dejó una copia
+`~/.bashrc.entorno-backup.*`. Los paquetes del sistema (git, tmux, fzf...) y
+la fuente Nerd Font se quedan: los pueden usar otros programas.
 
 El modo portable no requiere restaurar Neovim: no lo sustituye. Antes de
 retirar el entorno, cierre sus procesos y conserve sus proyectos y documentos.
