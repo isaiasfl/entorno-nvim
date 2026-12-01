@@ -3,7 +3,7 @@ require("config.dashboard").open()
 local function press(keys)
   vim.api.nvim_feedkeys(keys, "xt", false)
 end
-for _, keys in ipairs({ " e", " ee", "e" }) do
+for _, keys in ipairs({ " e", "e" }) do
   require("config.dashboard").open()
   local windows = #vim.api.nvim_list_wins()
   press(keys)

@@ -34,7 +34,7 @@ end
 require("config.dashboard").open()
 vim.api.nvim_feedkeys("e", "xt", false)
 assert(vim.bo.filetype == "netrw", "e desde inicio no abre el explorador: " .. vim.bo.filetype .. " " .. vim.v.errmsg)
-for _, keys in ipairs({ " e", " ee" }) do
+for _, keys in ipairs({ " e" }) do
   require("config.dashboard").open()
   vim.api.nvim_feedkeys(keys, "xt", false)
   assert(vim.bo.filetype == "netrw", keys .. " desde inicio no abre el explorador")

@@ -21,7 +21,7 @@ chmod 700 "$TEST_ROOT/escritorio/runtime"
   unset ENTORNO_PERFIL ENTORNO_IA
   NVIM_BIN="$NVIM_TEST_BIN" NVIM_XDG_ROOT="$TEST_ROOT/personal" \
     "$PROJECT_ROOT/scripts/arrancar.sh" --headless \
-      '+lua local p = require("config.profile"); assert(p.name == "profesor" and p.has("pdf") and p.has("ai")); for _, k in ipairs({" mp", " mv", " ac", " ee", " ff", " fg", " gg"}) do assert(vim.fn.maparg(k, "n") ~= "", "Falta atajo: " .. k) end; assert(vim.v.errmsg == "", vim.v.errmsg)' +qa
+      '+lua local p = require("config.profile"); assert(p.name == "profesor" and p.has("pdf") and p.has("ai")); for _, k in ipairs({" mp", " mv", " ac", " e", " ff", " fg", " gg"}) do assert(vim.fn.maparg(k, "n") ~= "", "Falta atajo: " .. k) end; assert(vim.v.errmsg == "", vim.v.errmsg)' +qa
 )
 
 for profile in inicial dwec si profesor; do
