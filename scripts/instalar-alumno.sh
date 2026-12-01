@@ -152,7 +152,8 @@ else
   fi
 fi
 
-herramientas='git tmux curl tar xz fzf rg shellcheck python3'
+# unzip: tree-sitter CLI; cc: compilar parsers. Ubuntu minimo (WSL) no los trae.
+herramientas='git tmux curl tar xz unzip cc fzf rg shellcheck python3'
 faltan=
 for herramienta in $herramientas; do
   command -v "$herramienta" >/dev/null 2>&1 || faltan="$faltan $herramienta"
@@ -229,6 +230,7 @@ if [ -n "$faltan" ]; then
           fd) paquetes="$paquetes fd-find" ;;
           rg) paquetes="$paquetes ripgrep" ;;
           xz) paquetes="$paquetes xz-utils" ;;
+          cc) paquetes="$paquetes build-essential" ;;
           *) paquetes="$paquetes $herramienta" ;;
         esac
       done
@@ -240,6 +242,7 @@ if [ -n "$faltan" ]; then
         case "$herramienta" in
           rg) paquetes="$paquetes ripgrep" ;;
           python3) paquetes="$paquetes python" ;;
+          cc) paquetes="$paquetes gcc" ;;
           *) paquetes="$paquetes $herramienta" ;;
         esac
       done
