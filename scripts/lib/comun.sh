@@ -29,5 +29,6 @@ entorno_descargar() {
     printf '%s\n' "Error: se requiere curl; no se ejecutan instaladores remotos alternativos." >&2
     return 1
   }
-  curl --fail --location --proto '=https' --tlsv1.2 --output "$destino" "$url"
+  curl --fail --location --proto '=https' --tlsv1.2 \
+    --connect-timeout 20 --retry 3 --speed-limit 1024 --speed-time 60 --output "$destino" "$url"
 }

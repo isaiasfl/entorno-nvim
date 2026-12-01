@@ -268,6 +268,18 @@ else
 fi
 [ -n "$project" ] || exit 0
 
+# El alumnado no debe trabajar dentro del entorno ni en HOME: el agente IA
+# editaba nvim/lua y despues actualizar.sh se negaba a actualizar.
+if [ "$ENTORNO_PERFIL" != profesor ]; then
+  entorno_dir=$(canonical_directory "$PROJECT_ROOT")
+  case "$project" in
+    "$entorno_dir" | "$entorno_dir"/* | "$(canonical_directory "$HOME")")
+      fail "no abras el entorno ni tu carpeta personal como proyecto: $project
+Entra en la carpeta de tu ejercicio y repite, por ejemplo:
+  mkdir -p ~/dwec/ejercicio1 && cd ~/dwec/ejercicio1 && entorno-dev ." ;;
+  esac
+fi
+
 session=$(session_name "$project")
 if [ "$ENTORNO_PERFIL:$ENTORNO_IA" != profesor:1 ]; then
   session=$session-$ENTORNO_PERFIL-ia$ENTORNO_IA

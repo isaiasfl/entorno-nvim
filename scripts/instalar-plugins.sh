@@ -23,4 +23,6 @@ if [ "$all_locked" -eq 1 ] && [ "$plugin_count" -gt 0 ]; then
 fi
 
 # restore respeta lazy-lock.json; no actualiza las revisiones fijadas.
-ENTORNO_INSTALL_PLUGINS=1 "$SCRIPT_DIR/arrancar.sh" --headless "+Lazy! restore" "+qa"
+printf '%s\n' "Descargando plugins de GitHub (puede tardar unos minutos)..."
+# Sin terminal visible, git no debe esperar credenciales que nadie puede escribir.
+GIT_TERMINAL_PROMPT=0 ENTORNO_INSTALL_PLUGINS=1 "$SCRIPT_DIR/arrancar.sh" --headless "+Lazy! restore" "+qa"
