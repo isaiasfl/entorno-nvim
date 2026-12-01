@@ -79,11 +79,18 @@ avisa si hace falta añadir `~/.local/bin` al `PATH` de la terminal actual.
 
 ### Actualizar
 
-Guarda tu trabajo y, desde la carpeta `entorno-nvim`:
+Guarda tu trabajo y repite el mismo comando de la instalación: si el entorno
+ya existe, lo actualiza.
 
 ```sh
-./scripts/actualizar.sh
+curl -fsSL https://raw.githubusercontent.com/isaiasfl/entorno-nvim/main/install.sh | bash
 ```
+
+Equivale a `./scripts/actualizar.sh` desde la carpeta `entorno-nvim`.
+
+Si avisa de «archivos del entorno modificados» (suele ocurrir si un agente IA
+se abrió dentro de `~/entorno-nvim` y lo editó), descarta esos cambios y
+repite: `cd ~/entorno-nvim && git restore .`
 
 La primera vez, si tu copia aún no tiene `actualizar.sh`:
 `git pull --ff-only && sh scripts/actualizar.sh`. Si Git avisa de cambios
@@ -237,6 +244,17 @@ que quieres abrir. El punto significa «esta carpeta», también si es un
 ejercicio dentro de un repositorio Git; no sube a la raíz del repositorio.
 En WSL, ejecútalo en la terminal Linux después de comprobar la ruta con `pwd`.
 
+El entorno se niega a abrir tu carpeta personal (`~`) o la propia carpeta
+`entorno-nvim` como proyecto: entra antes en la carpeta del ejercicio.
+
+```sh
+mkdir -p ~/dwec/ejercicio1 && cd ~/dwec/ejercicio1
+entorno-dev --perfil dwec --ia=pi .
+```
+
+Con `--ia=pi` aparece el panel AGENTE a la derecha. `[--]` junto a un agente
+significa que no está instalado en tu equipo; `[OK]`, que se puede usar.
+
 Si prefieres `entorno`, un alias de Bash/Zsh que conserva la carpeta y los
 argumentos es `alias entorno='entorno-dev'`. Un alias que antes haga
 `cd ~/entorno-nvim` cambia lo que significa `.` y abre la carpeta equivocada.
@@ -297,6 +315,20 @@ Si aparece, cierre el editor y ejecute:
 Deja `ruff` verificado en `.tools/` y el aviso desaparece. Si tenía `ruff-lsp`
 instalado con `pip`, puede desinstalarlo: ya no se usa.
 
+### No salen los colores ni las sugerencias de Tailwind
+
+Tailwind se activa si junto al `.html` (o en una subcarpeta como `css/`) hay
+un CSS con:
+
+```css
+@import "tailwindcss";
+```
+
+No hace falta npm ni `node_modules`. Si usas un proyecto con npm, instala la
+dependencia: `npm install tailwindcss`. Después cierra y vuelve a abrir el
+archivo. Los colores aparecen sobre clases como `bg-red-500` y las sugerencias
+al escribir `class="bg-`.
+
 ### Iconos de la terminal
 
 Si en el menú, en el árbol de archivos o en la barra inferior ves cuadros,
@@ -319,6 +351,12 @@ Dos salidas:
 
 #### Windows con WSL2 (Windows Terminal)
 
+Primero, usa **Windows Terminal**, no la consola antigua que abre Ubuntu por
+defecto (la que tiene «Propiedades» y no tiene pestañas). En la antigua se ven
+`Isa├¡as` en lugar de `Isaías` y bordes como `ÔöÇÔöÇ`, y ninguna fuente lo
+arregla. En Windows Terminal: `Ctrl+,` → **Inicio** → **Aplicación de terminal
+predeterminada**: Windows Terminal, y **Perfil predeterminado**: Ubuntu.
+
 1. Descarga `JetBrainsMono Nerd Font` desde
    <https://www.nerdfonts.com/font-downloads> y descomprime el `.zip`.
 2. Selecciona los archivos `.ttf`, botón derecho e **Instalar para todos los
@@ -339,6 +377,11 @@ Añade en la configuración de usuario, no en la del proyecto:
 ```
 
 #### Linux
+
+En CachyOS/Arch basta con `sudo pacman -S ttf-jetbrains-mono-nerd`. En el
+resto, descarga el `.zip` de la misma página (o con `curl -LO
+https://github.com/ryanoasis/nerd-fonts/releases/latest/download/JetBrainsMono.zip`,
+y `unzip JetBrainsMono.zip`) y cópiala:
 
 ```sh
 mkdir -p ~/.local/share/fonts
