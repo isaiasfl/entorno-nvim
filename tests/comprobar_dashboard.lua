@@ -65,7 +65,7 @@ for key, description in pairs({
   r = "IFL: archivos recientes",
   l = "IFL: lazygit",
   n = "IFL: nuevo archivo",
-  c = "IFL: abrir configuración",
+  c = "IFL: configuración",
   q = "IFL: salir",
   ["?"] = "IFL: ayuda y atajos",
 }) do

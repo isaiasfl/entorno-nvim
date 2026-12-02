@@ -215,6 +215,39 @@ local function load_fzf(method)
   require("config.navigation").pick(method)
 end
 
+--- Menu de configuracion: opciones seguras en vez de abrir init.lua, que un
+--- alumno podia modificar sin querer y luego bloqueaba la actualizacion.
+function M.settings()
+  local items = {
+    { label = "Cambiar tema de colores", run = function() require("config.theme").select() end },
+    { label = "Iconos: activar o desactivar", run = function() vim.cmd("EntornoIconos") end },
+    {
+      label = "Formato al guardar: activar o desactivar",
+      run = function()
+        vim.g.entorno_formatear_al_guardar = not vim.g.entorno_formatear_al_guardar
+        vim.notify("Formato al guardar " .. (vim.g.entorno_formatear_al_guardar and "activado" or "desactivado"))
+      end,
+    },
+    { label = "Información del entorno", run = function() vim.cmd("EntornoInfo") end },
+  }
+  -- Solo el profesor edita la configuracion Lua; el alumnado no la necesita.
+  if require("config.profile").name == "profesor" then
+    table.insert(items, {
+      label = "Editar archivos de configuración (avanzado)",
+      run = function()
+        local init = vim.fs.joinpath(require("config.paths").repository(), "nvim", "init.lua")
+        vim.cmd.edit(vim.fn.fnameescape(init))
+      end,
+    })
+  end
+  vim.ui.select(items, {
+    prompt = "Configuración",
+    format_item = function(item) return item.label end,
+  }, function(choice)
+    if choice then choice.run() end
+  end)
+end
+
 local function set_actions(buffer)
   local options = { buffer = buffer, silent = true, nowait = true }
 
@@ -244,10 +277,7 @@ local function set_actions(buffer)
     require("config.git").open()
   end, vim.tbl_extend("force", options, { desc = "IFL: lazygit" }))
   vim.keymap.set("n", "n", "<cmd>enew<cr>", vim.tbl_extend("force", options, { desc = "IFL: nuevo archivo" }))
-  vim.keymap.set("n", "c", function()
-    local init = vim.fs.joinpath(require("config.paths").repository(), "nvim", "init.lua")
-    vim.cmd.edit(vim.fn.fnameescape(init))
-  end, vim.tbl_extend("force", options, { desc = "IFL: abrir configuración" }))
+  vim.keymap.set("n", "c", M.settings, vim.tbl_extend("force", options, { desc = "IFL: configuración" }))
   vim.keymap.set("n", "?", "<cmd>AyudaEntorno<cr>", vim.tbl_extend("force", options, { desc = "IFL: ayuda y atajos" }))
   vim.keymap.set("n", "q", "<cmd>quit<cr>", vim.tbl_extend("force", options, { desc = "IFL: salir" }))
 end
