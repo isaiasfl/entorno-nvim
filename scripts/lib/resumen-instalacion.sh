@@ -134,18 +134,34 @@ entorno_progreso_fase() {
   printf '\n[EN CURSO] %s\n' "$1"
   naranja=
   [ -z "$entorno_color_reset" ] || naranja=$(printf '\033[38;5;214m')
-  # Bolitas pendientes delante de la boca; la boca se abre y se cierra.
-  bolitas=
-  i=$entorno_progreso_hechas
-  while [ "$i" -lt "$entorno_progreso_total" ]; do bolitas="$bolitas ·"; i=$((i + 1)); done
+  # Barra al estilo de pacman en Arch (ILoveCandy): la C avanza por la barra,
+  # deja «-» detras y se come las «o». Cada fase recorre su tramo despacio y,
+  # si tarda mas, se queda masticando al final del tramo.
+  ancho=44
+  desde=$((entorno_progreso_hechas * ancho / entorno_progreso_total))
+  hasta=$(((entorno_progreso_hechas + 1) * ancho / entorno_progreso_total - 1))
+  [ "$hasta" -ge "$desde" ] || hasta=$desde
+  contador="$((entorno_progreso_hechas + 1))/$entorno_progreso_total"
   (
     trap - 0
     paso=0
+    pos=$desde
     while :; do
       if [ $((paso % 2)) -eq 0 ]; then boca=C; else boca=c; fi
-      printf '\r\033[K  %s%s%s%s   %s' "$naranja" "$boca" "$entorno_color_reset" "$bolitas" "$1" >&3
+      barra=
+      col=0
+      while [ "$col" -lt "$ancho" ]; do
+        if [ "$col" -lt "$pos" ]; then barra="$barra-"
+        elif [ "$col" -eq "$pos" ]; then barra="$barra$naranja$boca$entorno_color_reset"
+        elif [ $((col % 3)) -eq 0 ]; then barra="${barra}o"
+        else barra="$barra "
+        fi
+        col=$((col + 1))
+      done
+      printf '\r\033[K  [%s] %5s  %s' "$barra" "$contador" "$1" >&3
       paso=$((paso + 1))
-      sleep 0.3
+      [ $((paso % 3)) -ne 0 ] || [ "$pos" -ge "$hasta" ] || pos=$((pos + 1))
+      sleep 0.15
     done
   ) &
   entorno_progreso_pid=$!
