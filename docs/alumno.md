@@ -295,6 +295,11 @@ Para abrir un archivo concreto sin tmux:
 | `<leader>ut` | Cambiar tema visual |
 | `Espacio o` | Ortografía: menú con corregir, siguiente falta, añadir palabra |
 | `<leader>mp` / `<leader>mv` | Generar PDF / generar y ver |
+| Clic en `▾` / `▸` o `za` | Plegar o desplegar una función, bucle o bloque (`zc` cierra, `zo` abre) |
+| `ciw` sobre `h4` y escribir `h3` | Cambiar una etiqueta HTML: el cierre `</h4>` cambia solo (con `r` no) |
+| `:EntornoInfo` | Comprobar que todo está instalado (✓/✗ y «TODO CORRECTO») |
+
+La línea naranja vertical marca el bloque `{ }` donde está el cursor.
 
 La lista completa está en [guia-completa-teclas.md](guia-completa-teclas.md).
 

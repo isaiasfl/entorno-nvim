@@ -164,12 +164,12 @@ for perfil in alumno dwec; do
       >"$TEST_ROOT/instalador-$perfil-$intento.log"
   done
 done
-grep -q 'INSTALACION PREPARADA' "$TEST_ROOT/instalador-dwec-1.log"
-grep -q 'Ortografía: español e inglés' "$TEST_ROOT/instalador-dwec-1.log"
+grep -q 'Listo. Para empezar' "$TEST_ROOT/instalador-dwec-1.log"
+grep -q '\[OK\].*Ortografia en espanol' "$TEST_ROOT/instalador-dwec-1.log"
 grep -q 'Node .* ya esta instalado y verificado' "$TEST_ROOT/instalador-dwec-2.log"
 grep -q 'Servidores LSP web ya instalados' "$TEST_ROOT/instalador-dwec-2.log"
 grep -q 'Plugins Neovim ya instalados' "$TEST_ROOT/instalador-dwec-2.log"
-grep -q 'INSTALACION PREPARADA' "$TEST_ROOT/instalador-alumno-1.log"
+grep -q 'Listo. Para empezar' "$TEST_ROOT/instalador-alumno-1.log"
 [ "$(sed -n '1p' "$TEST_ROOT/perfil-alumno")" = alumno ]
 grep -q 'Bash Language Server ya esta instalado' "$TEST_ROOT/instalador-alumno-2.log"
 grep -q 'Pyright ya esta instalado' "$TEST_ROOT/instalador-alumno-2.log"

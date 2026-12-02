@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.3.3 — 2026-12-02
+
+- Plegado con clic: columna `▾`/`▸` a la izquierda (también `za`, `zc`, `zo`);
+  el bloque plegado muestra su primera línea con colores.
+- La línea vertical del bloque donde está el cursor se resalta en naranja.
+- Instalador: pantalla final corta (comprobación + cómo empezar), barra
+  completa al terminar y sin la línea repetida de Ruff.
+- Guía del alumno: plegado, cambiar etiquetas con `ciw` y `:EntornoInfo`.
+
 ## 1.3.2 — 2026-12-02
 
 - Instalador compacto: barra al estilo pacman de Arch (la C avanza comiendo

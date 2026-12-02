@@ -24,6 +24,10 @@ opt.linebreak = true
 opt.foldmethod = "indent"
 opt.foldlevel = 99
 opt.foldlevelstart = 99
+-- Columna de plegado: ▾ bloque abierto, ▸ cerrado; un clic lo alterna (mouse=a).
+opt.foldcolumn = "auto:1"
+opt.foldtext = "" -- bloque plegado: su primera linea con colores, no "- 3 lines"
+opt.fillchars:append({ foldopen = "▾", foldclose = "▸", foldsep = " ", foldinner = " ", fold = " " })
 
 opt.mouse = "a"
 opt.confirm = true

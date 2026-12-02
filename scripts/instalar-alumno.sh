@@ -218,7 +218,7 @@ ruff_vendorizado="$ENTORNO_TOOLS_ROOT/ruff-$ENTORNO_RUFF_VERSION/bin/ruff"
 [ "$solo_comprobar" -eq 1 ] || : >"$PROJECT_ROOT/instalacion.log" 2>/dev/null || true
 if [ "$solo_comprobar" -eq 0 ] && [ ! -x "$ruff_vendorizado" ] \
   && ! command -v ruff >/dev/null 2>&1; then
-  entorno_fase "Ruff para Python"
+  entorno_fase_actual="Ruff para Python"
   # Silencioso: el detalle va al registro; solo se avisa si falla.
   if "$SCRIPT_DIR/instalar-ruff.sh" >>"$PROJECT_ROOT/instalacion.log" 2>&1; then
     printf '  ✓ Ruff para Python\n'
@@ -492,51 +492,25 @@ fi
 # imprime al final del todo para que sea lo ultimo que ve el alumno.
 comprobacion_final >/dev/null 2>&1
 
-entorno_resumen_instalacion "$perfil" alumnado
-
-if [ "$path_preparado" -eq 0 ]; then
-  entorno_marco 'Tu terminal aun no conoce entorno-dev' \
-    'Ocurre hasta que abras una terminal nueva.' \
-    'Al final de esta instalacion se ofrece activarlo.'
-fi
-
-# Informativo: no instala fuentes ni cambia nada. Ver docs/alumno.md#iconos.
-nerd_font=0
-if [ "$ENTORNO_IS_WSL" != 1 ] && command -v fc-list >/dev/null 2>&1 \
-  && fc-list 2>/dev/null | grep -qi 'nerd font'; then
-  nerd_font=1
-fi
-if [ "$nerd_font" -eq 0 ]; then
-  printf '\n%s\n' 'ICONOS DE LA TERMINAL'
-  cat <<'EOF'
-  Si el editor muestra cuadros o huecos en lugar de iconos, su terminal no
-  tiene una fuente Nerd Font. No es un error: todo funciona igual en texto.
-    - Pasar a texto:   escriba :EntornoIconos 0 dentro del editor.
-    - Volver a iconos: escriba :EntornoIconos 1
-EOF
-  if [ "$ENTORNO_IS_WSL" = 1 ]; then
-    printf '%s\n' '  En WSL la fuente se instala en Windows, no en Ubuntu.' \
-      '  Pasos concretos: docs/alumno.md, seccion "Iconos de la terminal".'
-  else
-    printf '%s\n' '  Instalar la fuente: docs/alumno.md, seccion "Iconos de la terminal".'
-  fi
-fi
-
+# Pantalla final corta: lo que no cabe aqui esta en docs/alumno.md.
 # Consentimiento separado: --yes no autoriza cambiar la shell.
 sh "$SCRIPT_DIR/configurar-path.sh"
 
-# El script no puede cambiar el PATH de la terminal que lo lanzo: se indica la
-# orden exacta, que es lo unico que hace falta.
+comprobacion_final
+
+printf '\n%s✓ Listo. Para empezar:%s\n' "$entorno_color_ok" "$entorno_color_reset"
+printf '    cd ~/mi-proyecto && entorno-dev .\n'
+printf '  Ayuda en el editor: Espacio ?    Comprobar todo: :EntornoInfo\n'
+printf '  Actualizar otro dia: cd %s && ./scripts/actualizar.sh\n' "$PROJECT_ROOT"
+# Sin Nerd Font (siempre en WSL: la fuente va en Windows) se ven cuadros.
+if [ "$ENTORNO_IS_WSL" = 1 ] || ! { command -v fc-list >/dev/null 2>&1 \
+  && fc-list 2>/dev/null | grep -qi 'nerd font'; }; then
+  printf '  ¿Cuadros en vez de iconos? :EntornoIconos 0 (fuente: docs/alumno.md)\n'
+fi
+# El script no puede cambiar el PATH de la terminal que lo lanzo.
 if ! command -v entorno-dev >/dev/null 2>&1 && [ -x "$HOME/.local/bin/entorno-dev" ] \
   && [ "${ENTORNO_NVIM_BOOTSTRAP:-0}" != 1 ]; then
   entorno_marco 'Falta un paso: activa entorno-dev en esta terminal' \
     'Escribe:  exec $SHELL -l' \
     'O ahora mismo:  export PATH="$HOME/.local/bin:$PATH"'
 fi
-
-# Recordatorio final: es el comando que resuelve las dudas de la siguiente clase.
-entorno_marco 'Para actualizar el entorno otro dia' \
-  "  cd $PROJECT_ROOT && ./scripts/actualizar.sh" \
-  'Descarga las novedades y reinstala con tu perfil.'
-
-comprobacion_final

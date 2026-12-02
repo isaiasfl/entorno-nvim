@@ -169,7 +169,16 @@ entorno_progreso_fase() {
 # Uso: entorno_progreso_terminar CODIGO. Si fallo, muestra el final del registro.
 entorno_progreso_terminar() {
   [ "$entorno_progreso_activo" = 1 ] || return 0
-  if [ "$1" -eq 0 ]; then entorno_progreso_cerrar ok; else entorno_progreso_cerrar fallo; fi
+  if [ "$1" -eq 0 ]; then
+    entorno_progreso_cerrar ok
+    # Barra completa al terminar, en vez de desaparecer.
+    naranja=
+    [ -z "$entorno_color_reset" ] || naranja=$(printf '\033[38;5;214m')
+    printf '  [%s%s%s] %5s  listo\n' "$(printf '%043d' 0 | tr 0 -)" "$naranja" "C$entorno_color_reset" \
+      "$entorno_progreso_total/$entorno_progreso_total" >&3
+  else
+    entorno_progreso_cerrar fallo
+  fi
   exec 1>&3 2>&4 3>&- 4>&-
   entorno_progreso_activo=0
   if [ "$1" -ne 0 ]; then

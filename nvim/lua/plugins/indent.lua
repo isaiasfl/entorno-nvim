@@ -11,10 +11,12 @@ return {
         for i, name in ipairs(names) do
           vim.api.nvim_set_hl(0, name, { fg = colors[i] })
         end
+        -- Bloque donde esta el cursor, en el naranja de la marca para que destaque.
+        vim.api.nvim_set_hl(0, "IndentScope", { fg = "#f39a1f" })
       end)
       require("ibl").setup({
         indent = { char = "│", highlight = names },
-        scope = { enabled = false },
+        scope = { enabled = true, highlight = "IndentScope", show_start = false, show_end = false },
       })
     end,
   },
