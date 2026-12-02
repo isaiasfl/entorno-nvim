@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.4 — 2026-12-02
+
+- `Ctrl-a Q` con cambios sin guardar: al responder `y` o `n` a la pregunta de
+  Neovim, el proyecto se cierra solo (antes quedaba una terminal suelta y había
+  que repetir el atajo). `C` cancela y se sigue trabajando.
+
 ## 1.3.3 — 2026-12-02
 
 - Plegado con clic: columna `▾`/`▸` a la izquierda (también `za`, `zc`, `zo`);
