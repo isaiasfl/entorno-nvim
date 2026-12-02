@@ -392,6 +392,11 @@ fi
 entorno_fase "Plugins fijados"
 ENTORNO_PERFIL="$perfil" ENTORNO_IA=0 ENTORNO_SIN_LISTEN=1 NVIM_BIN="$NVIM_LOCAL" \
   "$SCRIPT_DIR/instalar-plugins.sh"
+# Sin ellos no hay cierre automatico de etiquetas HTML/JSX ni resaltado fino:
+# antes solo los compilaba el instalador completo y al alumnado le faltaban.
+entorno_fase "Analizadores Tree-sitter (HTML, CSS, JS...)"
+ENTORNO_PERFIL="$perfil" ENTORNO_IA=0 ENTORNO_SIN_LISTEN=1 NVIM_BIN="$NVIM_LOCAL" \
+  "$SCRIPT_DIR/instalar-parsers.sh"
 entorno_fase "Diccionario de ortografía"
 entorno_ortografia_ok=1
 "$SCRIPT_DIR/instalar-ortografia.sh" || entorno_ortografia_ok=0
@@ -440,6 +445,7 @@ comprobacion_final() {
 check "Neovim $ENTORNO_NVIM_VERSION del entorno" nvim_correcto
 check "Node $ENTORNO_NODE_VERSION local" node_correcto
 check "Plugins (versiones fijadas)" plugins_correctos
+check "Cierre de etiquetas HTML (analizador)" test -f "${NVIM_XDG_ROOT:-$PROJECT_ROOT/.xdg/$ENTORNO_NVIM_VERSION}/data/nvim/site/parser/html.so"
 check "Tree-sitter" test -x "$ENTORNO_TOOLS_ROOT/tree-sitter-cli-$ENTORNO_TREE_SITTER_VERSION/bin/tree-sitter"
 check "HTML" lsp lsp-web vscode-html-language-server
 check "CSS" lsp lsp-web vscode-css-language-server
