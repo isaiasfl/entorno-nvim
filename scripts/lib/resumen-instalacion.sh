@@ -97,13 +97,84 @@ entorno_preguntar() {
   printf '> '
 }
 
+# Progreso compacto: el detalle de cada fase va a un registro y en pantalla un
+# comecocos naranja (el color del zorro) se come una bolita por fase terminada.
+# Se desactiva con ENTORNO_DETALLE=1 o si la salida no es una terminal.
+entorno_progreso_activo=0
+entorno_progreso_pid=
+entorno_progreso_actual=
+entorno_progreso_iniciar() {
+  [ "${ENTORNO_DETALLE:-0}" != 1 ] && [ -t 1 ] || return 0
+  entorno_progreso_log=$1
+  entorno_progreso_total=$2
+  entorno_progreso_hechas=0
+  : >"$entorno_progreso_log" 2>/dev/null || return 0
+  printf '\n  Instalando (el detalle queda en %s)\n\n' "$entorno_progreso_log"
+  exec 3>&1 4>&2 >>"$entorno_progreso_log" 2>&1
+  entorno_progreso_activo=1
+}
+entorno_progreso_cerrar() {
+  if [ -n "$entorno_progreso_pid" ]; then
+    kill "$entorno_progreso_pid" 2>/dev/null || true
+    wait "$entorno_progreso_pid" 2>/dev/null || true
+    entorno_progreso_pid=
+  fi
+  [ -n "$entorno_progreso_actual" ] || return 0
+  if [ "$1" = ok ]; then
+    printf '\r\033[K  %s✓%s %s\n' "$entorno_color_ok" "$entorno_color_reset" "$entorno_progreso_actual" >&3
+    entorno_progreso_hechas=$((entorno_progreso_hechas + 1))
+  else
+    printf '\r\033[K  %s✗ %s%s\n' "$entorno_color_error" "$entorno_progreso_actual" "$entorno_color_reset" >&3
+  fi
+  entorno_progreso_actual=
+}
+entorno_progreso_fase() {
+  entorno_progreso_cerrar ok
+  entorno_progreso_actual=$1
+  printf '\n[EN CURSO] %s\n' "$1"
+  naranja=
+  [ -z "$entorno_color_reset" ] || naranja=$(printf '\033[38;5;214m')
+  # Bolitas pendientes delante de la boca; la boca se abre y se cierra.
+  bolitas=
+  i=$entorno_progreso_hechas
+  while [ "$i" -lt "$entorno_progreso_total" ]; do bolitas="$bolitas ·"; i=$((i + 1)); done
+  (
+    trap - 0
+    paso=0
+    while :; do
+      if [ $((paso % 2)) -eq 0 ]; then boca=C; else boca=c; fi
+      printf '\r\033[K  %s%s%s%s   %s' "$naranja" "$boca" "$entorno_color_reset" "$bolitas" "$1" >&3
+      paso=$((paso + 1))
+      sleep 0.3
+    done
+  ) &
+  entorno_progreso_pid=$!
+}
+# Uso: entorno_progreso_terminar CODIGO. Si fallo, muestra el final del registro.
+entorno_progreso_terminar() {
+  [ "$entorno_progreso_activo" = 1 ] || return 0
+  if [ "$1" -eq 0 ]; then entorno_progreso_cerrar ok; else entorno_progreso_cerrar fallo; fi
+  exec 1>&3 2>&4 3>&- 4>&-
+  entorno_progreso_activo=0
+  if [ "$1" -ne 0 ]; then
+    printf '\n%s\n' '  Ultimas lineas del registro:'
+    tail -n 20 "$entorno_progreso_log" | sed 's/^/    /'
+    printf '  Registro completo: %s\n' "$entorno_progreso_log"
+  fi
+}
+
 entorno_fase() {
   entorno_fase_actual=$1
+  if [ "$entorno_progreso_activo" = 1 ]; then
+    entorno_progreso_fase "$1"
+    return 0
+  fi
   printf '\n%s[EN CURSO] %s%s\n' "$entorno_color_aviso" "$entorno_fase_actual" "$entorno_color_reset"
 }
 entorno_instalacion_salida() {
   entorno_salida_codigo=$?
   trap - 0
+  entorno_progreso_terminar "$entorno_salida_codigo"
   if [ "$entorno_salida_codigo" -ne 0 ]; then
     printf '\n%s[ERROR] INSTALACION O COMPROBACION INCOMPLETA (codigo %s)%s\n' "$entorno_color_error" "$entorno_salida_codigo" "$entorno_color_reset" >&2
     printf 'Fase que no termino: %s\n' "${entorno_fase_actual:-inicio}" >&2

@@ -39,6 +39,7 @@ OPCIONES (no son obligatorias)
   --sistema          acepta la opción antigua; equivale al comportamiento normal
   --perfil dwec|si   se aceptan por compatibilidad; instalan lo mismo
   -y, --yes          empieza sin pedir Enter (no autoriza sudo)
+  --detalle          muestra toda la salida en vez del progreso compacto
   -h, --help         muestra esta ayuda
 
 DESPUÉS DE INSTALAR
@@ -79,6 +80,7 @@ while [ "$#" -gt 0 ]; do
     --sin-sistema) sistema=no ;;
     -y | --yes) inicio_sin_pausa=1 ;;
     --comprobar) solo_comprobar=1 ;;
+    --detalle) ENTORNO_DETALLE=1 ;;
     -h | --help | --ayuda) mostrar_logo; uso; exit 0 ;;
     *) error_uso "opción desconocida: $1" ;;
   esac
@@ -308,6 +310,9 @@ if [ -n "$faltan" ]; then
   }
 fi
 
+# Desde aqui todo es automatico: progreso compacto (ver --detalle). Son 11 fases
+# hasta "Arranque de Neovim"; si cambia el numero solo varian las bolitas.
+[ "$solo_comprobar" -eq 1 ] || entorno_progreso_iniciar "$PROJECT_ROOT/instalacion.log" 11
 entorno_fase "Neovim local"
 NVIM_LOCAL="$ENTORNO_TOOLS_ROOT/nvim-$ENTORNO_NVIM_VERSION/bin/nvim"
 if [ -x "$NVIM_LOCAL" ]; then
@@ -404,6 +409,7 @@ entorno_fase "Arranque de Neovim"
 ENTORNO_PERFIL="$perfil" ENTORNO_IA=0 ENTORNO_SIN_LISTEN=1 NVIM_BIN="$NVIM_LOCAL" \
   "$SCRIPT_DIR/arrancar.sh" --headless "+lua if vim.v.errmsg ~= '' then vim.api.nvim_err_writeln(vim.v.errmsg); vim.cmd('cquit 1') end; print('OK: Neovim alumno arranca')" +qa
 printf '\n'
+entorno_progreso_terminar 0
 entorno_fase "Lanzador entorno-dev"
 entorno_lanzador_ok=1
 "$SCRIPT_DIR/instalar-entorno-dev.sh" || entorno_lanzador_ok=0
@@ -436,6 +442,15 @@ plugins_correctos() {
       [ "$(git -C "${NVIM_XDG_ROOT:-$PROJECT_ROOT/.xdg/$ENTORNO_NVIM_VERSION}/data/nvim/lazy/$plugin" rev-parse HEAD 2>/dev/null)" = "$commit" ] || exit 1
     done
 }
+# Opcional: se avisa en amarillo y no cuenta como fallo.
+check_opcional() {
+  etiqueta=$1; shift
+  if "$@" >/dev/null 2>&1; then
+    printf '  %s[OK]%s    %s\n' "$entorno_color_ok" "$entorno_color_reset" "$etiqueta"
+  else
+    printf '  %s[OPCIONAL] falta%s %s\n' "$entorno_color_aviso" "$entorno_color_reset" "$etiqueta"
+  fi
+}
 lsp() { [ -x "$PROJECT_ROOT/tools/$1/node_modules/.bin/$2" ]; }
 comprobacion_final() {
   entorno_checks_fallidos=0
@@ -455,8 +470,9 @@ check "Prettier (formato)" lsp lsp-web prettier
 check "Bash" lsp lsp-bash bash-language-server
 check "Python" lsp lsp-python pyright-langserver
 check "Docker" lsp lsp-docker docker-langserver
-check "Ortografia en espanol" test -f "${NVIM_XDG_ROOT:-$PROJECT_ROOT/.xdg/$ENTORNO_NVIM_VERSION}/data/nvim/site/spell/es.utf-8.spl"
-for herramienta in git tmux rg fzf lazygit; do check "$herramienta" command -v "$herramienta"; done
+check_opcional "lazygit (atajo l del inicio)" command -v lazygit
+check_opcional "Ortografia en espanol" test -f "${NVIM_XDG_ROOT:-$PROJECT_ROOT/.xdg/$ENTORNO_NVIM_VERSION}/data/nvim/site/spell/es.utf-8.spl"
+for herramienta in git tmux rg fzf; do check "$herramienta" command -v "$herramienta"; done
 check "fd" entorno_fd_bin
 check "Comando entorno-dev" test -x "$HOME/.local/bin/entorno-dev"
 if [ "$entorno_checks_fallidos" -gt 0 ]; then
