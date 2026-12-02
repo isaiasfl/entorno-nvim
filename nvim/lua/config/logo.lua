@@ -105,6 +105,8 @@ local fox_closed = cursor_off(fox, {
   { 9, 5, 6, "O" }, { 9, 15, 16, "O" },
   { 10, 5, 6, "C" }, { 10, 15, 16, "C" },
 })
+-- Guiño: solo se cierra el ojo derecho del zorro.
+local fox_wink = cursor_off(fox, { { 8, 15, 16, "O" }, { 9, 15, 16, "O" }, { 10, 15, 16, "C" } })
 local mono_hidden = cursor_off(mono, { { 1, 1, 3, "." }, { 2, 1, 3, "." }, { 3, 1, 3, "." } })
 
 local function hex(value, fallback)
@@ -134,7 +136,7 @@ end
 
 --- Devuelve las lineas del logo y, por linea, los tramos {inicio_byte, fin_byte, grupo}.
 function M.lines()
-  local fox_grid = state.cursor and fox or fox_closed
+  local fox_grid = state.wink and fox_wink or (state.cursor and fox or fox_closed)
   local mono_grid = state.mono or (state.cursor and mono or mono_hidden)
   local result, spans = {}, {}
   for row = 1, M.height do
@@ -166,7 +168,7 @@ local function stop()
     timer:close()
   end
   timer = nil
-  state.rows, state.mono, state.cursor = #fox, nil, true
+  state.rows, state.mono, state.cursor, state.wink = #fox, nil, true, false
 end
 
 local function lowest_row(cells)
@@ -176,7 +178,7 @@ local function lowest_row(cells)
 end
 
 --- Animacion de arranque: el zorro se estampa, las piezas de la «if" caen una a
---- una (el punto el ultimo) y los cursores parpadean tres veces.
+--- una (el punto el ultimo) y, con todo a la vista, el zorro guiña un ojo.
 --- `redraw` repinta la pantalla de inicio; `visible` indica si sigue abierta.
 function M.animate(redraw, visible)
   if #vim.api.nvim_list_uis() == 0 or vim.env.ENTORNO_ANIMACION == "0" then
@@ -205,14 +207,13 @@ function M.animate(redraw, visible)
       end
     else
       state.mono = nil
-      -- Cada 9 pasos (~0,5 s) cambia el cursor: 3 parpadeos y fin.
+      -- Pausa de ~0,5 s con todo visible, guiño de ~0,4 s y fin.
       blink_tick = blink_tick + 1
-      local phase = math.floor(blink_tick / 9)
-      if phase >= 6 then
+      if blink_tick > 18 then
         stop()
         return redraw()
       end
-      state.cursor = phase % 2 == 0
+      state.wink = blink_tick > 9 and blink_tick <= 16
     end
     redraw()
   end))
