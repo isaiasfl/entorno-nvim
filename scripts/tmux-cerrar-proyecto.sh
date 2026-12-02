@@ -40,8 +40,16 @@ while [ -n "$(paneles_nvim)" ] && [ "$intentos" -lt 20 ]; do
   intentos=$((intentos + 1))
 done
 
-if [ -n "$(paneles_nvim)" ]; then
+pendiente=$(paneles_nvim | head -n 1)
+if [ -n "$pendiente" ]; then
   aviso "Neovim tiene cambios sin guardar: el editor pregunta «Save changes?»: y guarda, n descarta. Luego repite Ctrl-a Q"
+  if [ -n "${TMUX:-}" ]; then
+    # Desde el atajo: un codigo de error abre el modo copia de tmux y tapa la
+    # pregunta de Neovim. Se enfoca el editor y se termina sin error.
+    t select-window -t "$pendiente" 2>/dev/null || true
+    t select-pane -t "$pendiente" 2>/dev/null || true
+    exit 0
+  fi
   exit 1
 fi
 t kill-session -t "=$session"
