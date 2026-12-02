@@ -38,7 +38,7 @@ assert(vim.wo.statusline == " ", "el dashboard debe dejar limpia la línea de es
 
 local text = table.concat(vim.api.nvim_buf_get_lines(buffer, 0, -1, false), "\n")
 for _, expected in ipairs({
-  "▄▄████████▄▄",
+  "▀▀▀▀",
   "IfuruCode",
   "Neovim de Isaías",
   "Buscar archivos",
@@ -122,15 +122,15 @@ for _, size in ipairs(sizes) do
   end
 end
 
--- Con espacio de sobra se ve la mascota de IfuruCode con sus tramos en naranja.
+-- Con espacio de sobra se ven el zorro y la «if" en pixel art, con naranja.
 local logo_lines = table.concat(vim.api.nvim_buf_get_lines(buffer, 0, -1, false), "\n")
 assert(logo_lines:find("IfuruCode", 1, true), "falta el logo de IfuruCode a 140x40")
 local accents = 0
 local logo_namespace = vim.api.nvim_get_namespaces().ifl_dashboard
 for _, mark in ipairs(vim.api.nvim_buf_get_extmarks(buffer, logo_namespace, 0, -1, { details = true })) do
-  if mark[4].hl_group == "IFLLogoAccent" then accents = accents + 1 end
+  if (mark[4].hl_group or ""):find("^IFLPx.*O") then accents = accents + 1 end
 end
-assert(accents == 10, "el logo debe tener 10 tramos naranjas y tiene " .. accents)
+assert(accents > 40, "el logo debe tener pixeles naranjas y tiene " .. accents)
 
 vim.cmd("vertical resize 46")
 vim.api.nvim_exec_autocmds("WinResized", {})

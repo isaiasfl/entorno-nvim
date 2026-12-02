@@ -3,23 +3,8 @@ local M = {}
 local namespace = vim.api.nvim_create_namespace("ifl_dashboard")
 local window_options = {}
 
--- Mascota de IfuruCode: casco, auriculares a los lados y visor con ojos y sonrisa.
-local logo = {
-  "     ▄▄████████▄▄     ",
-  "   ▄██████████████▄   ",
-  "▄▄ ██▀▀▀▀▀▀▀▀▀▀▀▀██ ▄▄",
-  "██ █   █      █   █ ██",
-  "██ █     ▀▄▄▀     █ ██",
-  "▀▀ ██▄▄▄▄▄▄▄▄▄▄▄▄██ ▀▀",
-  "   ▀██████████████▀   ",
-  "",
-  "      IfuruCode       ",
-}
-
--- Tramos en naranja por fila, en columnas {inicio, fin}: auriculares y cara.
-local headphones = { { 0, 2 }, { 20, 22 } }
-local face = { { 0, 2 }, { 4, 18 }, { 20, 22 } }
-local logo_accents = { [3] = headphones, [4] = face, [5] = face, [6] = headphones }
+-- Zorro y «if" en pixel art; el dibujo y la animacion viven en config.logo.
+local pixel_logo = require("config.logo")
 
 local actions = {
   { key = "f", label = "Buscar archivos", icon = "" },
@@ -120,36 +105,25 @@ local function render(buffer, window)
     table.insert(lines, "")
   end
 
-  local logo_width = 0
-  for _, line in ipairs(logo) do
-    logo_width = math.max(logo_width, vim.fn.strdisplaywidth(line))
-  end
-
   local menu_width = math.min(44, math.max(26, width - 4))
   local spacious = height >= 38
-  local show_logo = height >= 28 and width >= logo_width + 4
+  local show_logo = height >= 28 and width >= pixel_logo.width + 4
   if show_logo then
-    for index, line in ipairs(logo) do
-      add_line(line, logo_width)
+    local logo_lines, logo_spans = pixel_logo.lines()
+    for index, line in ipairs(logo_lines) do
+      add_line(line, pixel_logo.width)
       local padding = #lines[#lines] - #line
-      local column = 0
-      local function paint(group, finish)
-        if finish > column then
-          table.insert(highlights, {
-            line = #lines - 1,
-            group = group,
-            start = padding + vim.fn.byteidx(line, column),
-            finish = padding + vim.fn.byteidx(line, finish),
-          })
-        end
-        column = finish
+      for _, span in ipairs(logo_spans[index]) do
+        table.insert(highlights, {
+          line = #lines - 1,
+          group = span[3],
+          start = padding + span[1],
+          finish = padding + span[2],
+        })
       end
-      for _, span in ipairs(logo_accents[index] or {}) do
-        paint("IFLLogo", span[1])
-        paint("IFLLogoAccent", span[2])
-      end
-      paint("IFLLogo", vim.fn.strchars(line))
     end
+    add_blank()
+    add_line("IfuruCode", nil, "IFLLogo")
     add_blank()
   end
   local function version_entorno()
@@ -317,6 +291,7 @@ local function define_highlights()
   vim.api.nvim_set_hl(0, "IFLIcon", { fg = "#8fc4c5" })
   vim.api.nvim_set_hl(0, "IFLDescription", { link = "Normal" })
   vim.api.nvim_set_hl(0, "IFLSecondary", { fg = "#a5b8ad", italic = false })
+  pixel_logo.define_highlights()
 end
 
 local function rerender_dashboards()
@@ -343,6 +318,10 @@ function M.setup()
     callback = function()
       if should_open_at_startup() then
         M.open()
+        -- Solo al arrancar: estampado del logo y parpadeo de los cursores.
+        pixel_logo.animate(rerender_dashboards, function()
+          return is_dashboard(vim.api.nvim_get_current_buf())
+        end)
       end
     end,
   })
