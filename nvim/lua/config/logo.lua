@@ -45,9 +45,52 @@ local GAP = 6
 M.width = #fox[1] + GAP + #mono[1]
 M.height = #fox / 2
 
--- Estado visible: filas ya «estampadas» y si los cursores estan encendidos.
-local state = { rows = #fox, cursor = true }
+-- Estado visible: filas del zorro ya «estampadas», cuadricula de la «if" mientras
+-- caen sus piezas (nil = completa) y si los cursores estan encendidos.
+local state = { rows = #fox, mono = nil, cursor = true }
 local timer
+
+-- Piezas de la «if" en orden de caida: palote de la i, palote de la f, barra,
+-- gancho y, al final, el punto naranja. Cada una es una lista de {fila, columna}.
+local function piece(test)
+  local cells = {}
+  for r, line in ipairs(mono) do
+    for c = 1, #line do
+      if line:sub(c, c) ~= "." and test(r, c) then
+        table.insert(cells, { r, c, line:sub(c, c) })
+      end
+    end
+  end
+  return cells
+end
+
+local pieces = {
+  piece(function(r, c) return c <= 3 and r >= 5 end),
+  piece(function(r, c) return c >= 8 and c <= 10 and r >= 3 end),
+  piece(function(r, c) return (r == 5 or r == 6) and (c <= 7 or c >= 11) and c > 3 end),
+  piece(function(r) return r <= 2 end),
+  piece(function(r, c) return c <= 3 and r <= 3 end),
+}
+-- La 4.ª pieza (gancho) no debe incluir el punto: se filtra por columna.
+pieces[4] = vim.tbl_filter(function(cell) return cell[2] > 3 end, pieces[4])
+
+-- Compone la «if" con las piezas ya colocadas y la que cae desplazada `dy` filas.
+local function compose(landed, falling, dy)
+  local rows = {}
+  for r = 1, #mono do rows[r] = {} for c = 1, #mono[1] do rows[r][c] = "." end end
+  local function place(cells, offset)
+    for _, cell in ipairs(cells) do
+      local r = cell[1] + offset
+      if r >= 1 and r <= #mono then rows[r][cell[2]] = cell[3] end
+    end
+  end
+  for index = 1, landed do place(pieces[index], 0) end
+  if falling then place(pieces[falling], dy) end
+  for r = 1, #mono do rows[r] = table.concat(rows[r]) end
+  return rows
+end
+-- Las piezas, todas colocadas, deben reconstruir la «if" exacta: sin huecos ni sobras.
+assert(table.concat(compose(#pieces)) == table.concat(mono), "las piezas del logo no forman la «if»")
 
 local function cursor_off(grid, positions)
   local copy = vim.deepcopy(grid)
@@ -93,7 +136,7 @@ end
 --- Devuelve las lineas del logo y, por linea, los tramos {inicio_byte, fin_byte, grupo}.
 function M.lines()
   local fox_grid = state.cursor and fox or fox_closed
-  local mono_grid = state.cursor and mono or mono_hidden
+  local mono_grid = state.mono or (state.cursor and mono or mono_hidden)
   local result, spans = {}, {}
   for row = 1, M.height do
     local text, line_spans = "", {}
@@ -124,18 +167,25 @@ local function stop()
     timer:close()
   end
   timer = nil
-  state.rows, state.cursor = #fox, true
+  state.rows, state.mono, state.cursor = #fox, nil, true
 end
 
---- Animacion de arranque: estampado fila a fila y tres parpadeos de cursor.
+local function lowest_row(cells)
+  local lowest = 0
+  for _, cell in ipairs(cells) do lowest = math.max(lowest, cell[1]) end
+  return lowest
+end
+
+--- Animacion de arranque: el zorro se estampa, las piezas de la «if" caen una a
+--- una (el punto el ultimo) y los cursores parpadean tres veces.
 --- `redraw` repinta la pantalla de inicio; `visible` indica si sigue abierta.
 function M.animate(redraw, visible)
   if #vim.api.nvim_list_uis() == 0 or vim.env.ENTORNO_ANIMACION == "0" then
     return
   end
   stop()
-  state.rows, state.cursor = 0, true
-  local tick = 0
+  state.rows, state.cursor, state.mono = 0, true, compose(0)
+  local falling, dy, blink_tick = 1, -lowest_row(pieces[1]), 0
   timer = vim.uv.new_timer()
   timer:start(0, 40, vim.schedule_wrap(function()
     if not timer then
@@ -144,12 +194,21 @@ function M.animate(redraw, visible)
     if not visible() then
       return stop()
     end
-    tick = tick + 1
     if state.rows < #fox then
-      state.rows = state.rows + 1
+      state.rows = math.min(#fox, state.rows + 2)
+    elseif falling <= #pieces then
+      -- Cae dos pixeles por paso; al tocar su sitio queda fija y sale la siguiente.
+      dy = math.min(0, dy + 2)
+      state.mono = compose(falling - 1, falling, dy)
+      if dy == 0 then
+        falling = falling + 1
+        if pieces[falling] then dy = -lowest_row(pieces[falling]) end
+      end
     else
-      -- Tras el estampado, cada 13 pasos (~0,5 s) cambia el cursor: 3 parpadeos.
-      local phase = math.floor((tick - #fox) / 13)
+      state.mono = nil
+      -- Cada 13 pasos (~0,5 s) cambia el cursor: 3 parpadeos y fin.
+      blink_tick = blink_tick + 1
+      local phase = math.floor(blink_tick / 13)
       if phase >= 6 then
         stop()
         return redraw()
