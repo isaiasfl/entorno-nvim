@@ -73,18 +73,23 @@ local pieces = {
   piece(function(r, c) return c <= 3 and r <= 3 end),
 }
 
--- Compone la «if" con las piezas ya colocadas y la que cae desplazada `dy` filas.
-local function compose(landed, falling, dy)
+-- Color de cada pieza mientras cae, como en el Tetris: cian, amarillo, morado y
+-- verde; el punto conserva su naranja.
+local piece_colors = { "A", "Y", "P", "G", "O" }
+
+-- Compone la «if" con las piezas ya colocadas y la que cae desplazada `dy` filas;
+-- con `colored`, cada pieza usa su color de Tetris en vez del definitivo.
+local function compose(landed, falling, dy, colored)
   local rows = {}
   for r = 1, #mono do rows[r] = {} for c = 1, #mono[1] do rows[r][c] = "." end end
-  local function place(cells, offset)
-    for _, cell in ipairs(cells) do
+  local function place(index, offset)
+    for _, cell in ipairs(pieces[index]) do
       local r = cell[1] + offset
-      if r >= 1 and r <= #mono then rows[r][cell[2]] = cell[3] end
+      if r >= 1 and r <= #mono then rows[r][cell[2]] = colored and piece_colors[index] or cell[3] end
     end
   end
-  for index = 1, landed do place(pieces[index], 0) end
-  if falling then place(pieces[falling], dy) end
+  for index = 1, landed do place(index, 0) end
+  if falling then place(falling, dy) end
   for r = 1, #mono do rows[r] = table.concat(rows[r]) end
   return rows
 end
@@ -123,6 +128,10 @@ function M.define_highlights()
     C = "#f4ebdd",
     E = "#1e2433",
     K = hex(normal.fg, "#e6e6e6"),
+    A = "#3fc1e8",
+    Y = "#f5d547",
+    P = "#a970e8",
+    G = "#5bd18b",
     ["."] = hex(normal.bg, "NONE"),
   }
   for top, fg in pairs(colors) do
@@ -184,7 +193,8 @@ function M.animate(redraw, visible)
   end
   stop()
   state.rows, state.cursor, state.mono = 0, true, compose(0)
-  local falling, dy, blink_tick = 1, -lowest_row(pieces[1]), 0
+  local falling, dy, blink_tick, sweep = 1, -lowest_row(pieces[1]), 0, 0
+  local colored = compose(#pieces, nil, 0, true)
   timer = vim.uv.new_timer()
   timer:start(0, 55, vim.schedule_wrap(function()
     if not timer then
@@ -198,11 +208,17 @@ function M.animate(redraw, visible)
     elseif falling <= #pieces then
       -- Cae un pixel por paso (55 ms); al tocar su sitio queda fija y sale la siguiente.
       dy = math.min(0, dy + 1)
-      state.mono = compose(falling - 1, falling, dy)
+      state.mono = compose(falling - 1, falling, dy, true)
       if dy == 0 then
         falling = falling + 1
         if pieces[falling] then dy = -lowest_row(pieces[falling]) end
       end
+    elseif sweep < #mono then
+      -- Onda de color de arriba abajo: cada fila pasa del color de Tetris al definitivo.
+      sweep = sweep + 1
+      local rows = {}
+      for r = 1, #mono do rows[r] = r <= sweep and mono[r] or colored[r] end
+      state.mono = rows
     else
       state.mono = nil
       -- Cada 9 pasos (~0,5 s) cambia el cursor: 3 parpadeos y fin.
