@@ -432,7 +432,11 @@ plugins_correctos() {
     done
 }
 lsp() { [ -x "$PROJECT_ROOT/tools/$1/node_modules/.bin/$2" ]; }
-printf '\n%s\n' 'COMPROBACION FINAL'
+comprobacion_final() {
+  entorno_checks_fallidos=0
+  printf '\n%s\n' '================================================================'
+  printf '%s\n' 'COMPROBACION FINAL'
+  printf '%s\n' '================================================================'
 check "Neovim $ENTORNO_NVIM_VERSION del entorno" nvim_correcto
 check "Node $ENTORNO_NODE_VERSION local" node_correcto
 check "Plugins (versiones fijadas)" plugins_correctos
@@ -455,6 +459,10 @@ if [ "$entorno_checks_fallidos" -gt 0 ]; then
     'Vuelve a ejecutar el mismo comando de instalacion. Si sigue igual,' \
     'haz una captura de esta lista y enviasela al profesor.'
 fi
+}
+# Primero en silencio, para que el resumen sepa si algo falto; la lista se
+# imprime al final del todo para que sea lo ultimo que ve el alumno.
+comprobacion_final >/dev/null 2>&1
 
 entorno_resumen_instalacion "$perfil" alumnado
 
@@ -502,3 +510,5 @@ fi
 entorno_marco 'Para actualizar el entorno otro dia' \
   "  cd $PROJECT_ROOT && ./scripts/actualizar.sh" \
   'Descarga las novedades y reinstala con tu perfil.'
+
+comprobacion_final
