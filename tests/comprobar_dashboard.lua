@@ -40,13 +40,10 @@ local text = table.concat(vim.api.nvim_buf_get_lines(buffer, 0, -1, false), "\n"
 for _, expected in ipairs({
   "▀▀▀▀",
   "IfuruCode",
-  "Neovim de Isaías",
   "Buscar archivos",
   "Explorador",
-  "Buffers",
   "Archivos recientes",
   "Lazygit",
-  "Volver al inicio: :IFL",
   "Ayuda y atajos",
 }) do
   assert(text:find(expected, 1, true), "falta contenido del dashboard: " .. expected)

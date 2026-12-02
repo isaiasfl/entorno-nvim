@@ -106,7 +106,9 @@ entorno_resumen_instalacion() {
   resumen_perfil=$1
   resumen_tipo=$2
   printf '\n%s\n' '================================================================'
-  if [ -n "${faltan_opcionales:-}" ] && [ "$resumen_tipo" = completa ]; then
+  if [ "${entorno_checks_fallidos:-0}" -gt 0 ]; then
+    printf '%s[AVISO] INSTALACION INCOMPLETA: revise la lista COMPROBACION FINAL%s\n' "$entorno_color_error" "$entorno_color_reset"
+  elif [ -n "${faltan_opcionales:-}" ] && [ "$resumen_tipo" = completa ]; then
     printf '%s[AVISO] PREPARADA CON OPCIONALES PENDIENTES%s\n' "$entorno_color_aviso" "$entorno_color_reset"
   else
     printf '%s[OK] INSTALACION PREPARADA%s\n' "$entorno_color_ok" "$entorno_color_reset"
@@ -115,9 +117,12 @@ entorno_resumen_instalacion() {
   printf '  Version del entorno: %s\n' "$(entorno_version_repo)"
   printf '  Perfil: %s | Modalidad: %s\n' "$resumen_perfil" "$resumen_tipo"
   printf '  Repositorio: %s\n\n' "$PROJECT_ROOT"
-  printf '%s\n' '  [##########] Neovim y Node: fases completadas'
-  printf '%s\n' '  [##########] Plugins: revisiones del lockfile preparadas'
-  printf '%s\n' '  [##########] Servidores de lenguaje: fase completada'
+  # El alumnado ya ve la lista real COMPROBACION FINAL justo encima.
+  if [ "$resumen_tipo" != alumnado ]; then
+    printf '%s\n' '  [##########] Neovim y Node: fases completadas'
+    printf '%s\n' '  [##########] Plugins: revisiones del lockfile preparadas'
+    printf '%s\n' '  [##########] Servidores de lenguaje: fase completada'
+  fi
   if [ "${entorno_ortografia_ok:-1}" -eq 1 ]; then
     printf '%s\n' '  [##########] Ortografía: español e inglés'
   else

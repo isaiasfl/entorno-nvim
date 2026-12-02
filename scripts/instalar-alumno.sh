@@ -411,6 +411,51 @@ esac
 mkdir -p "$(dirname "$PERFIL_GUARDADO")"
 printf '%s\n' "$perfil" > "$PERFIL_GUARDADO"
 
+# Lista final real: cada componente se comprueba de verdad y no se para en
+# el primer fallo, para que el alumno vea de un vistazo que falta.
+entorno_checks_fallidos=0
+check() {
+  etiqueta=$1; shift
+  if "$@" >/dev/null 2>&1; then
+    printf '  %s[OK]%s    %s\n' "$entorno_color_ok" "$entorno_color_reset" "$etiqueta"
+  else
+    printf '  %s[FALTA]%s %s\n' "$entorno_color_error" "$entorno_color_reset" "$etiqueta"
+    entorno_checks_fallidos=$((entorno_checks_fallidos + 1))
+  fi
+}
+nvim_correcto() { [ "$("$NVIM_LOCAL" --version | sed -n '1s/^NVIM v//p')" = "$ENTORNO_NVIM_VERSION" ]; }
+node_correcto() { [ "$("$(entorno_node_dir)/bin/node" --version)" = "v$ENTORNO_NODE_VERSION" ]; }
+plugins_correctos() {
+  sed -n 's/^[[:space:]]*"\([^"]*\)":.*"commit": "\([0-9a-f]*\)".*/\1 \2/p' "$PROJECT_ROOT/nvim/lazy-lock.json" |
+    while IFS=' ' read -r plugin commit; do
+      [ "$(git -C "${NVIM_XDG_ROOT:-$PROJECT_ROOT/.xdg/$ENTORNO_NVIM_VERSION}/data/nvim/lazy/$plugin" rev-parse HEAD 2>/dev/null)" = "$commit" ] || exit 1
+    done
+}
+lsp() { [ -x "$PROJECT_ROOT/tools/$1/node_modules/.bin/$2" ]; }
+printf '\n%s\n' 'COMPROBACION FINAL'
+check "Neovim $ENTORNO_NVIM_VERSION del entorno" nvim_correcto
+check "Node $ENTORNO_NODE_VERSION local" node_correcto
+check "Plugins (versiones fijadas)" plugins_correctos
+check "Tree-sitter" test -x "$ENTORNO_TOOLS_ROOT/tree-sitter-cli-$ENTORNO_TREE_SITTER_VERSION/bin/tree-sitter"
+check "HTML" lsp lsp-web vscode-html-language-server
+check "CSS" lsp lsp-web vscode-css-language-server
+check "JavaScript, TypeScript y React" lsp lsp-web typescript-language-server
+check "Tailwind (colores y clases)" lsp lsp-web tailwindcss-language-server
+check "Prettier (formato)" lsp lsp-web prettier
+check "Bash" lsp lsp-bash bash-language-server
+check "Python" lsp lsp-python pyright-langserver
+check "Docker" lsp lsp-docker docker-langserver
+check "Ortografia en espanol" test -f "${NVIM_XDG_ROOT:-$PROJECT_ROOT/.xdg/$ENTORNO_NVIM_VERSION}/data/nvim/site/spell/es.utf-8.spl"
+for herramienta in git tmux rg fzf lazygit; do check "$herramienta" command -v "$herramienta"; done
+check "fd" entorno_fd_bin
+check "Comando entorno-dev" test -x "$HOME/.local/bin/entorno-dev"
+if [ "$entorno_checks_fallidos" -gt 0 ]; then
+  entorno_marco "ATENCION: $entorno_checks_fallidos componente(s) no se han instalado" \
+    'El entorno puede no funcionar bien (colores, autocompletado, atajos).' \
+    'Vuelve a ejecutar el mismo comando de instalacion. Si sigue igual,' \
+    'haz una captura de esta lista y enviasela al profesor.'
+fi
+
 entorno_resumen_instalacion "$perfil" alumnado
 
 if [ "$path_preparado" -eq 0 ]; then

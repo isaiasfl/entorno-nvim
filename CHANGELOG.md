@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.3.1 — 2026-12-02
+
+- Pantalla de inicio con el zorro y la «if» animados (piezas que caen); menos
+  líneas (sin Buffers, perfil ni «Volver al inicio») para que el logo quepa.
+- La tecla `c` del inicio abre un menú de configuración seguro.
+- El entorno ya no usa nunca el Neovim del sistema en Linux: si falta el suyo
+  (0.12.4) se para y pide repetir la instalación.
+- El instalador termina con una **comprobación final real**: `[OK]`/`[FALTA]`
+  por componente y aviso claro si algo no se instaló.
+- `Ctrl-a Q` con cambios sin guardar enfoca el editor sin tapar la pregunta.
+
 ## 1.3.0 — 2026-11-28
 
 - Nueva marca **IfuruCode**, con el símbolo de IFL · イフル en las guías y la

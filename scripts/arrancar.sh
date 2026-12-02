@@ -16,7 +16,14 @@ case "${ENTORNO_IA:-0}" in
   *) printf '%s\n' 'Error: ENTORNO_IA debe ser 0 o 1.' >&2; exit 2 ;;
 esac
 DEFAULT_NVIM_BIN="$ENTORNO_TOOLS_ROOT/nvim-$ENTORNO_NVIM_VERSION/bin/nvim"
-if [ ! -x "$DEFAULT_NVIM_BIN" ]; then
+if [ ! -x "$DEFAULT_NVIM_BIN" ] && [ -z "${NVIM_BIN:-}" ]; then
+  # En Linux nunca se usa el nvim del sistema: cada distro trae una version
+  # distinta (0.11, 0.13 nightly...) y rompe colores, LSP y atajos.
+  if [ -n "$ENTORNO_NVIM_PLATFORM" ]; then
+    printf 'Error: falta Neovim %s del entorno (%s).\nRepite la instalacion: curl -fsSL https://raw.githubusercontent.com/isaiasfl/entorno-nvim/main/install.sh | bash\n' \
+      "$ENTORNO_NVIM_VERSION" "$DEFAULT_NVIM_BIN" >&2
+    exit 1
+  fi
   DEFAULT_NVIM_BIN=$(command -v nvim 2>/dev/null || printf '%s' "$DEFAULT_NVIM_BIN")
 fi
 NVIM_BIN=${NVIM_BIN:-"$DEFAULT_NVIM_BIN"}

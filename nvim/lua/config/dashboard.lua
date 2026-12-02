@@ -10,7 +10,6 @@ local actions = {
   { key = "f", label = "Buscar archivos", icon = "" },
   { key = "g", label = "Buscar texto", icon = "" },
   { key = "e", label = "Explorador", icon = "" },
-  { key = "b", label = "Buffers", icon = "" },
   { key = "r", label = "Archivos recientes", icon = "" },
   { key = "l", label = "Lazygit", icon = "" },
   { key = "n", label = "Nuevo archivo", icon = "" },
@@ -107,7 +106,7 @@ local function render(buffer, window)
 
   local menu_width = math.min(44, math.max(26, width - 4))
   local spacious = height >= 38
-  local show_logo = height >= 28 and width >= pixel_logo.width + 4
+  local show_logo = height >= 22 and width >= pixel_logo.width + 4
   if show_logo then
     local logo_lines, logo_spans = pixel_logo.lines()
     for index, line in ipairs(logo_lines) do
@@ -123,8 +122,6 @@ local function render(buffer, window)
       end
     end
     add_blank()
-    add_line("IfuruCode", nil, "IFLLogo")
-    add_blank()
   end
   local function version_entorno()
     local archivo = vim.fs.joinpath(require("config.paths").repository(), "VERSION")
@@ -136,19 +133,19 @@ local function render(buffer, window)
     return valor ~= "" and valor or nil
   end
 
-  local subtitulo = "Neovim de Isaías"
+  -- Una sola linea de titulo: menos texto deja sitio al logo en pantallas bajas.
+  local subtitulo = "IfuruCode"
   local version = version_entorno()
   if version then
     subtitulo = subtitulo .. "  ·  v" .. version
   end
-  add_line(subtitulo, nil, "IFLSubtitle")
+  add_line(subtitulo, nil, "IFLLogo")
   if version then
-    -- La version queda mas discreta que el nombre, sin romper la alineacion.
     local padding = left_padding(vim.fn.strdisplaywidth(subtitulo), width)
     table.insert(highlights, {
       line = #lines - 1,
       group = "IFLSecondary",
-      start = #padding + #"Neovim de Isaías",
+      start = #padding + #"IfuruCode",
       finish = -1,
     })
   end
@@ -173,11 +170,6 @@ local function render(buffer, window)
   if spacious then add_blank() end
   local directory = shortened(vim.fn.fnamemodify(vim.fn.getcwd(), ":~"), math.max(10, width - 4))
   add_line(directory, nil, "IFLSecondary")
-  add_line("Perfil " .. require("config.profile").name .. "  ·  :EntornoInfo", nil, "IFLSecondary")
-  if height >= 26 then
-    add_blank()
-    add_line("Volver al inicio: :IFL", nil, "IFLSecondary")
-  end
 
   local top_padding = math.max(0, math.floor((height - #lines) / 2))
   if top_padding > 0 then
