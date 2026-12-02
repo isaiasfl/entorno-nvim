@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.3.2 — 2026-12-02
+
+- Instalador compacto: barra al estilo pacman de Arch (la C avanza comiendo
+  bolitas, una fase por tramo); el detalle queda en `instalacion.log` y, si
+  algo falla, se muestran sus últimas líneas. `--detalle` lo enseña todo.
+- El instalador del alumnado compila los analizadores Tree-sitter: sin ellos
+  no se cerraban solas las etiquetas HTML (`<h3>`).
+- `:EntornoInfo` comprueba todo (✓/✗) y dice si está al 100 %.
+- Enter con el menú de completado abierto y sin sugerencia elegida hace salto
+  de línea; antes aceptaba la sugerencia y se comía el `>` de `<h3>`.
+- Logo nuevo (zorro e «if») en el instalador; lazygit y ortografía, opcionales.
+
 ## 1.3.1 — 2026-12-02
 
 - Pantalla de inicio con el zorro y la «if» animados (piezas que caen); menos

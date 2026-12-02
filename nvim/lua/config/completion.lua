@@ -13,7 +13,12 @@ function M.navigate(direction)
 end
 
 function M.confirm()
-  if vim.fn.pumvisible() == 1 then return "<C-y>" end
+  if vim.fn.pumvisible() == 1 then
+    -- Sin sugerencia elegida, Enter es salto de linea: aceptar la del servidor
+    -- HTML tras <h3> sustituia «h3>» por «h3» y se comia el «>».
+    if vim.fn.complete_info({ "selected" }).selected ~= -1 then return "<C-y>" end
+    return "<CR>"
+  end
   local ft = vim.bo.filetype
   if (ft == "typescript" or ft == "typescriptreact" or ft == "javascript" or ft == "javascriptreact")
     and vim.api.nvim_get_current_line():match("^%s*/%*%*%s*$")

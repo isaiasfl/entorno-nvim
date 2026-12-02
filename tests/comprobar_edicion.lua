@@ -30,7 +30,12 @@ vim.fn.pumvisible = function()
 end
 assert(completion.navigate(1) == "<C-n>", "Tab no avanza por el menu")
 assert(completion.navigate(-1) == "<C-p>", "Shift-Tab no retrocede por el menu")
+local original_complete_info = vim.fn.complete_info
+vim.fn.complete_info = function() return { selected = 0 } end
 assert(completion.confirm() == "<C-y>", "Enter no acepta la seleccion")
+vim.fn.complete_info = function() return { selected = -1 } end
+assert(completion.confirm() == "<CR>", "Enter sin seleccion debe ser salto de linea (no comerse el > de <h3>)")
+vim.fn.complete_info = original_complete_info
 
 vim.fn.pumvisible = function()
   return 0
