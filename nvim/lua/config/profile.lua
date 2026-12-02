@@ -27,7 +27,8 @@ function M.unavailable(component, instruction)
 end
 
 function M.info()
-  local lines = { "Perfil: " .. M.name, "IA: " .. (M.has("ai") and "habilitada" or "desactivada") }
+  local v = vim.version()
+  local lines = { string.format("Neovim: %d.%d.%d", v.major, v.minor, v.patch), "Perfil: " .. M.name, "IA: " .. (M.has("ai") and "habilitada" or "desactivada") }
   local modules = {}
   for name, enabled in pairs(M.modules) do
     if enabled then
