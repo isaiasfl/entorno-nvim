@@ -64,15 +64,14 @@ local function piece(test)
   return cells
 end
 
+-- Formas de Tetris: «|» i, «|» f, «___» barra, «┌──» gancho y el punto.
 local pieces = {
   piece(function(r, c) return c <= 3 and r >= 5 end),
-  piece(function(r, c) return c >= 8 and c <= 10 and r >= 3 end),
-  piece(function(r, c) return (r == 5 or r == 6) and (c <= 7 or c >= 11) and c > 3 end),
-  piece(function(r) return r <= 2 end),
+  piece(function(r, c) return c >= 8 and c <= 10 and r >= 7 end),
+  piece(function(r, c) return (r == 5 or r == 6) and c >= 6 end),
+  piece(function(r, c) return r <= 4 and c >= 7 end),
   piece(function(r, c) return c <= 3 and r <= 3 end),
 }
--- La 4.ª pieza (gancho) no debe incluir el punto: se filtra por columna.
-pieces[4] = vim.tbl_filter(function(cell) return cell[2] > 3 end, pieces[4])
 
 -- Compone la «if" con las piezas ya colocadas y la que cae desplazada `dy` filas.
 local function compose(landed, falling, dy)
@@ -187,7 +186,7 @@ function M.animate(redraw, visible)
   state.rows, state.cursor, state.mono = 0, true, compose(0)
   local falling, dy, blink_tick = 1, -lowest_row(pieces[1]), 0
   timer = vim.uv.new_timer()
-  timer:start(0, 40, vim.schedule_wrap(function()
+  timer:start(0, 55, vim.schedule_wrap(function()
     if not timer then
       return
     end
@@ -197,8 +196,8 @@ function M.animate(redraw, visible)
     if state.rows < #fox then
       state.rows = math.min(#fox, state.rows + 2)
     elseif falling <= #pieces then
-      -- Cae dos pixeles por paso; al tocar su sitio queda fija y sale la siguiente.
-      dy = math.min(0, dy + 2)
+      -- Cae un pixel por paso (55 ms); al tocar su sitio queda fija y sale la siguiente.
+      dy = math.min(0, dy + 1)
       state.mono = compose(falling - 1, falling, dy)
       if dy == 0 then
         falling = falling + 1
@@ -206,9 +205,9 @@ function M.animate(redraw, visible)
       end
     else
       state.mono = nil
-      -- Cada 13 pasos (~0,5 s) cambia el cursor: 3 parpadeos y fin.
+      -- Cada 9 pasos (~0,5 s) cambia el cursor: 3 parpadeos y fin.
       blink_tick = blink_tick + 1
-      local phase = math.floor(blink_tick / 13)
+      local phase = math.floor(blink_tick / 9)
       if phase >= 6 then
         stop()
         return redraw()
