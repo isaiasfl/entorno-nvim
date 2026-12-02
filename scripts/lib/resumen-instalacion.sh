@@ -108,7 +108,7 @@ entorno_progreso_iniciar() {
   entorno_progreso_log=$1
   entorno_progreso_total=$2
   entorno_progreso_hechas=0
-  : >"$entorno_progreso_log" 2>/dev/null || return 0
+  : >>"$entorno_progreso_log" 2>/dev/null || return 0
   printf '\n  Instalando (el detalle queda en %s)\n\n' "$entorno_progreso_log"
   exec 3>&1 4>&2 >>"$entorno_progreso_log" 2>&1
   entorno_progreso_activo=1

@@ -214,11 +214,17 @@ fi
 # oficial verificado en .tools/, sin preguntar (al alumnado el nombre no le dice
 # nada) y sin bloquear la instalacion si falla la descarga.
 ruff_vendorizado="$ENTORNO_TOOLS_ROOT/ruff-$ENTORNO_RUFF_VERSION/bin/ruff"
+# Registro nuevo en cada instalacion (Ruff y la barra de progreso escriben en el).
+[ "$solo_comprobar" -eq 1 ] || : >"$PROJECT_ROOT/instalacion.log" 2>/dev/null || true
 if [ "$solo_comprobar" -eq 0 ] && [ ! -x "$ruff_vendorizado" ] \
   && ! command -v ruff >/dev/null 2>&1; then
   entorno_fase "Ruff para Python"
-  "$SCRIPT_DIR/instalar-ruff.sh" \
-    || printf '%s\n' 'AVISO: no se instalo ruff; Python funciona sin formato automatico.'
+  # Silencioso: el detalle va al registro; solo se avisa si falla.
+  if "$SCRIPT_DIR/instalar-ruff.sh" >>"$PROJECT_ROOT/instalacion.log" 2>&1; then
+    printf '  ✓ Ruff para Python\n'
+  else
+    printf '%s\n' 'AVISO: no se instalo ruff; Python funciona sin formato automatico.'
+  fi
 fi
 
 if [ -n "$faltan" ]; then
