@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.3.6 — 2026-12-03
+
+- Autoguardado: al pasar a otro archivo (también desde el buscador o el árbol)
+  o al cambiar de ventana se guarda el que se deja, si tiene cambios.
+- Instalador del alumnado: en WSL avisa si la versión es anterior a 3.0.5 (con
+  la IA se colaba texto raro en el editor) y explica cómo actualizar.
+- Analizadores Tree-sitter: si la compilación falla, el instalador lo dice en
+  vez de seguir como si nada.
+- README: el comando de instalación va arriba del todo y las capturas de la
+  bienvenida y del editor están renovadas.
+- El zorro de la bienvenida sustituye al robot como logo en el README y en
+  las guías (`IMG/zorro.png`).
+- Test de temas al día: el selector tiene nueve temas desde que se quitó
+  GitHub Dark.
+
 ## 1.3.5 — 2026-12-03
 
 - tmux 3.4 (Debian 13): `entorno-dev` ya no aborta con

@@ -1,4 +1,4 @@
-<img src="../IMG/ifuru.png" alt="Mascota de IfuruCode" width="120">
+<img src="../IMG/zorro.png" alt="Logo de IfuruCode: zorro e if en pixel art" width="200">
 
 **IfuruCode · IFL · イフル**
 

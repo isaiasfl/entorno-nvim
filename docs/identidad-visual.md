@@ -3,9 +3,10 @@
 **IfuruCode** es la marca del entorno. La mascota lleva un guiño a las
 iniciales **IFL**, representadas fonéticamente en japonés como **イフル**.
 
-La mascota se conserva en [IMG/ifuru.png](../IMG/ifuru.png). El logotipo
-anterior [IMG/logo.png](../IMG/logo.png) queda conservado como recurso histórico;
-representa la identidad visual anterior, no la marca vigente.
+El logo vigente es el zorro con «if» en pixel art de la bienvenida
+(`config/logo.lua`); su imagen para documentos es [IMG/zorro.png](../IMG/zorro.png),
+recortada de la captura de la bienvenida. El robot [IMG/ifuru.png](../IMG/ifuru.png)
+y [IMG/logo.png](../IMG/logo.png) quedan como recursos históricos.
 
 El repositorio y los comandos existentes mantienen sus nombres técnicos
 `entorno-nvim`, `entorno-dev` y `:IFL` para conservar la compatibilidad.
@@ -13,7 +14,7 @@ Las capturas anteriores se conservan identificadas como tales hasta renovarlas.
 
 ## Presentaciones y otros materiales
 
-Inserte `IMG/ifuru.png` como imagen en PowerPoint, LibreOffice Impress o Google
+Inserte `IMG/zorro.png` como imagen en PowerPoint, LibreOffice Impress o Google
 Slides y conserve sus proporciones. Funciona como cabecera de portada o firma
 al pie; no lo estire ni lo use como fondo de las diapositivas. Para impresión,
 use un fondo claro; en fondos oscuros, los tonos azul petróleo tienen menos

@@ -106,12 +106,12 @@ end
 theme_mapping.callback()
 vim.ui.select = original_select
 
-assert(type(selected_items) == "table" and #selected_items == 10, "leader+ut no llama vim.ui.select con diez temas")
+assert(type(selected_items) == "table" and #selected_items == 9, "leader+ut no llama vim.ui.select con nueve temas")
 local labels = {}
 for _, item in ipairs(selected_items) do
   labels[#labels + 1] = selected_options.format_item(item)
 end
-assert(vim.deep_equal(labels, { "Catppuccin Mocha", "Tokyo Night", "Kanagawa Wave", "Gruvbox Dark", "Rosé Pine", "Everforest Dark", "Nightfox", "GitHub Dark", "One Dark", "VS Code Dark" }), "nombres del selector incorrectos")
+assert(vim.deep_equal(labels, { "Catppuccin Mocha", "Tokyo Night", "Kanagawa Wave", "Gruvbox Dark", "Rosé Pine", "Everforest Dark", "Nightfox", "One Dark", "VS Code Dark" }), "nombres del selector incorrectos")
 assert(theme.current == "tokyo", "el selector no aplico Tokyo Night")
 assert(vim.g.colors_name == "tokyonight-night", "el selector no uso la variante night")
 assert(vim.fn.readfile(state_file)[1] == "tokyo", "el selector no persistio el ID tokyo")

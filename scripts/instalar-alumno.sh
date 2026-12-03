@@ -112,6 +112,18 @@ printf 'Sistema: %s %s' "$ENTORNO_DISTRO" "$ENTORNO_ARCH"
 [ "$ENTORNO_IS_WSL" = 1 ] && printf ' (WSL2)'
 printf '\n'
 
+# WSL antiguo devuelve las respuestas de color del terminal como teclas: con pi
+# se cuela texto (0c0c/...) en el editor y borra codigo. 3.0.5 ya va bien.
+if [ "$ENTORNO_IS_WSL" = 1 ]; then
+  # wsl.exe escribe UTF-16: se quitan los NUL antes de buscar la version.
+  wsl_version=$(wsl.exe --version 2>/dev/null | tr -d '\000\r' \
+    | grep -oE '[0-9]+\.[0-9]+\.[0-9]+' | head -n 1) || wsl_version=
+  if [ -z "$wsl_version" ] || [ "$(printf '%s\n3.0.5\n' "$wsl_version" | sort -V | head -n 1)" != 3.0.5 ]; then
+    printf '\nAviso: WSL %s es antiguo; con la IA puede colarse texto raro en el editor.\n' "${wsl_version:-desconocido}"
+    printf '%s\n' '  Actualizalo en PowerShell de Windows: wsl --update  (y despues: wsl --shutdown)'
+  fi
+fi
+
 if entorno_ruta_windows_wsl "$PROJECT_ROOT"; then
   printf '\n'
   entorno_explicar_ruta_windows "$PROJECT_ROOT"

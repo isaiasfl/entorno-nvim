@@ -149,3 +149,15 @@ vim.api.nvim_create_autocmd("FileType", {
     vim.opt_local.tabstop = 4
   end,
 })
+
+-- Al cambiar de archivo (también desde el buscador o el árbol) o de ventana
+-- del sistema se guarda el que se deja, si es un archivo real con cambios.
+vim.api.nvim_create_autocmd({ "BufLeave", "FocusLost" }, {
+  group = augroup("autoguardado"),
+  callback = function(ev)
+    local b = vim.bo[ev.buf]
+    if b.modified and b.buftype == "" and b.modifiable and not b.readonly and vim.api.nvim_buf_get_name(ev.buf) ~= "" then
+      vim.api.nvim_buf_call(ev.buf, function() vim.cmd("silent! update") end)
+    end
+  end,
+})

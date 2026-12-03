@@ -1,4 +1,4 @@
-<img src="../IMG/ifuru.png" alt="Mascota de IfuruCode" width="120">
+<img src="../IMG/zorro.png" alt="Logo de IfuruCode: zorro e if en pixel art" width="200">
 
 **IfuruCode · IFL · イフル**
 
@@ -19,6 +19,11 @@ En WSL, clone el repositorio dentro de su carpeta de Linux (`~`), no en
 `/mnt/c`. La instalación completa en WSL ARM64 queda pendiente de una prueba
 en un equipo real; se han verificado el artefacto oficial y la selección de
 arquitectura sin ejecutar binarios ARM en el equipo x86_64.
+
+Antes de instalar, actualiza WSL desde PowerShell de Windows con
+`wsl --update` y luego `wsl --shutdown` (`wsl --version` debe indicar 3.0.5 o
+posterior). Con un WSL antiguo, al abrir o mostrar la IA se cuela texto como
+`0c0c/...` en el editor y puede borrar código. Si te pasa, `u` lo deshace.
 
 ```sh
 git clone https://github.com/isaiasfl/entorno-nvim.git

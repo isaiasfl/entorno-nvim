@@ -23,3 +23,14 @@ export ENTORNO_PARSERS_FALTAN
 "$SCRIPT_DIR/arrancar.sh" --headless \
   "+lua require('nvim-treesitter').install(vim.split(vim.env.ENTORNO_PARSERS_FALTAN, ' ', { trimempty = true }), { force = true }):wait(300000)" \
   "+qa"
+
+# nvim sale con 0 aunque falle la compilacion: se comprueba el resultado para
+# que el instalador muestre el error en vez de seguir como si nada.
+missing=
+for parser in $ENTORNO_PARSERS; do
+  [ -f "$XDG_ROOT/data/nvim/site/parser/$parser.so" ] || missing="$missing $parser"
+done
+if [ -n "$missing" ]; then
+  printf '%s\n' "Error: no se pudieron compilar los parsers Tree-sitter:$missing" >&2
+  exit 1
+fi

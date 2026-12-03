@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="IMG/ifuru.png" alt="Mascota de IfuruCode" width="190">
+  <img src="IMG/zorro.png" alt="Logo de IfuruCode: zorro e if en pixel art" width="320">
 </p>
 
 <h1 align="center">IfuruCode</h1>
@@ -7,6 +7,21 @@
 <p align="center"><strong>IFL</strong> · イフル</p>
 
 <p align="center"><em>Neovim de Isaías: desarrollo, docencia y Markdown/PDF.</em></p>
+
+## Instalación
+
+En Linux o en la terminal de WSL2 (Ubuntu):
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/isaiasfl/entorno-nvim/main/install.sh | bash
+```
+
+Lo descarga en `~/entorno-nvim`, lo instala y abre `entorno-dev`. Si ya estaba
+instalado, lo actualiza. Antes de ejecutarlo puede leer
+[install.sh](install.sh). Windows, opciones y problemas:
+[Alumnado: empiece aquí](#alumnado-empiece-aquí).
+
+![Bienvenida de IfuruCode](IMG/capturas/entorno-bienvenida.png)
 
 ## Stack
 
@@ -34,6 +49,7 @@ limitaciones en [IMG/icons/FUENTES.md](IMG/icons/FUENTES.md).*
 
 ## Índice
 
+- [Instalación](#instalación)
 - [Stack](#stack)
 - [Vista rápida](#vista-rápida)
 - [Alumnado: empiece aquí](#alumnado-empiece-aquí)
@@ -64,10 +80,6 @@ instalar Pi, configurar Tutor y Coder y proteger la clave personal.
 instalación, enlaces, bloques de comandos, atajos e incidencias.
 
 ## Vista rápida
-
-![Bienvenida de IfuruCode con su mascota y menú](IMG/capturas/entorno-bienvenida.png)
-
-*La bienvenida de IfuruCode: mascota, versión, perfil y accesos directos.*
 
 ![El editor con el árbol a la izquierda y un archivo TypeScript abierto](IMG/capturas/entorno-editor.png)
 
