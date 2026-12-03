@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.7 — 2026-12-03
+
+- Captura del panel de agentes renovada: ya no muestra la mascota antigua.
+
 ## 1.3.6 — 2026-12-03
 
 - Autoguardado: al pasar a otro archivo (también desde el buscador o el árbol)
