@@ -189,7 +189,7 @@ if [ -z "$faltan" ] && [ -n "$opcionales" ]; then
   printf 'Recomendados para formato y lectura de cambios: %s\n' "$opcionales"
   case "$ENTORNO_DISTRO" in
     arch | cachyos | omarchy) comando_opc="sudo pacman -S --needed $opcionales" ;;
-    *) comando_opc="sudo apt-get install -y $opcionales" ;;
+    *) comando_opc="sudo apt-get -o DPkg::Lock::Timeout=300 install -y $opcionales" ;;
   esac
   printf 'Comando: %s\n' "$comando_opc"
   if [ "$sistema" != no ] && [ -t 0 ]; then
@@ -242,7 +242,7 @@ if [ -n "$faltan" ]; then
           *) paquetes="$paquetes $herramienta" ;;
         esac
       done
-      comando="sudo apt-get update && sudo apt-get install -y${paquetes} ca-certificates"
+      comando="sudo apt-get -o DPkg::Lock::Timeout=300 update && sudo apt-get -o DPkg::Lock::Timeout=300 install -y${paquetes} ca-certificates"
       ;;
     arch | cachyos | omarchy)
       paquetes=

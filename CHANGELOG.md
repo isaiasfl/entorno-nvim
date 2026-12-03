@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.3.5 — 2026-12-03
+
+- tmux 3.4 (Debian 13): `entorno-dev` ya no aborta con
+  `invalid option: extended-keys-format`; la opción se ignora si tmux no la
+  conoce.
+- Instalador del alumnado: si otro apt está en marcha (actualización
+  automática de Ubuntu/WSL), espera hasta 5 minutos en vez de fallar.
+- Analizadores Tree-sitter: repetir la instalación tras un fallo a medias los
+  recompila; antes moría siempre en el mismo punto y había que borrar la
+  carpeta.
+
 ## 1.3.4 — 2026-12-02
 
 - `Ctrl-a Q` con cambios sin guardar: al responder `y` o `n` a la pregunta de

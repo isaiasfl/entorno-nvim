@@ -16,6 +16,10 @@ if [ -z "$missing" ]; then
   exit 0
 fi
 
+# force: si un intento previo dejo las queries pero no el .so, nvim-treesitter
+# lo da por instalado y nunca lo recompila. Solo se fuerzan los que faltan.
+ENTORNO_PARSERS_FALTAN=$missing
+export ENTORNO_PARSERS_FALTAN
 "$SCRIPT_DIR/arrancar.sh" --headless \
-  "+lua require('nvim-treesitter').install(vim.split(vim.env.ENTORNO_PARSERS, ' ', { trimempty = true })):wait(300000)" \
+  "+lua require('nvim-treesitter').install(vim.split(vim.env.ENTORNO_PARSERS_FALTAN, ' ', { trimempty = true }), { force = true }):wait(300000)" \
   "+qa"
