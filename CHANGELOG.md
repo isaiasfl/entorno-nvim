@@ -1,5 +1,25 @@
 # Changelog
 
+## 1.3.8 — 2026-12-11
+
+- `useState` (`us` + `Ctrl+j`): al escribir el nombre en el primer campo, el
+  segundo se rellena solo (`data` → `setData`).
+- Al completar una función de JavaScript/TypeScript se insertan los paréntesis
+  con un hueco por parámetro y se muestra su firma con el parámetro actual
+  subrayado; también al escribir `(` o `,`.
+- Selector de temas (`Espacio u t`) renovado: ventana centrada con título y
+  vista previa en vivo al moverse por la lista; Esc restaura el tema anterior
+  y Enter guarda el elegido.
+- Diecinueve temas más (28 en total, 40 con los claros): Dracula, Nord, Solarized Dark, Monokai Pro,
+  Ayu Dark y Mirage, Material Deep Ocean, Nordic, Cyberdream, Flexoki y
+  Oxocarbon, más las variantes Macchiato, Frappé, Storm, Moon, Dragon, Gruvbox
+  Soft, Rosé Pine Moon y One Dark Darker. Todos fijados en `lazy-lock.json`.
+- Doce temas claros: Catppuccin Latte, Tokyo Night Day, Kanagawa Lotus, Rosé
+  Pine Dawn, Gruvbox Light, Everforest Light, Dayfox, One Light, VS Code
+  Light, Solarized Light, Ayu Light y Flexoki Light (40 temas en total).
+- Test tmux del selector de agentes: usa un `PATH` aislado, porque fallaba si
+  `codex`, `opencode` o `pi` estaban instalados en `/usr/bin`.
+
 ## 1.3.7 — 2026-12-03
 
 - Captura del panel de agentes renovada: ya no muestra la mascota antigua.

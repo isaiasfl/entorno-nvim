@@ -22,6 +22,46 @@ function M.expand()
   snippets.expand()
 end
 
+-- useState: mientras se escribe el nombre (hueco 1) se rellena el setter (hueco 2).
+function M.sync_setter()
+  local session = require("mini.snippets").session.get()
+  if not session or session.cur_tabstop ~= "1" then return end
+  local body = session.insert_args.snippet.body
+  if type(body) == "table" then body = table.concat(body, "\n") end
+  if not (body or ""):find("[${1:valor}, ${2:setValor}] = useState", 1, true) then return end
+  local buf, first, second = session.buf_id, nil, nil
+  for _, node in ipairs(session.nodes) do
+    if node.tabstop == "1" and not first then first = node end
+    if node.tabstop == "2" and not second then second = node end
+  end
+  if not (first and second and first.extmark_id and second.extmark_id) then return end
+  local function range(node)
+    local m = vim.api.nvim_buf_get_extmark_by_id(buf, vim.api.nvim_get_namespaces().MiniSnippetsNodes
+      or session.ns_id, node.extmark_id, { details = true })
+    return m[1], m[2], m[3].end_row, m[3].end_col
+  end
+  local r, c, er, ec = range(first)
+  local name = table.concat(vim.api.nvim_buf_get_text(buf, r, c, er, ec, {}), "")
+  local want = name == "" and "" or ("set" .. name:sub(1, 1):upper() .. name:sub(2))
+  r, c, er, ec = range(second)
+  if second.placeholder then
+    -- El texto de ejemplo cuelga del hueco: se cubre y se retira su marca.
+    local last = second.placeholder[#second.placeholder]
+    if last and last.extmark_id then
+      local _, _, pr, pc = range(last)
+      if pr > er or (pr == er and pc > ec) then er, ec = pr, pc end
+    end
+  end
+  if table.concat(vim.api.nvim_buf_get_text(buf, r, c, er, ec, {}), "") == want then return end
+  vim.api.nvim_buf_set_text(buf, r, c, er, ec, { want })
+  -- El hueco queda vacío tras reemplazar: reajustar su marca para que abarque el texto nuevo.
+  local det = vim.api.nvim_buf_get_extmark_by_id(buf, session.ns_id, second.extmark_id, { details = true })
+  local opts = vim.tbl_extend("force", det[3], { id = second.extmark_id, end_row = r, end_col = c + #want })
+  opts.ns_id = nil
+  vim.api.nvim_buf_set_extmark(buf, session.ns_id, r, c, opts)
+  second.placeholder, second.text = nil, want
+end
+
 function M.setup()
   local snippets = require("mini.snippets")
   snippets.setup({
@@ -90,6 +130,12 @@ function M.setup()
   })
 
   local group = vim.api.nvim_create_augroup("entorno_nvim_snippets", { clear = true })
+  vim.api.nvim_create_autocmd({ "TextChangedI", "TextChangedP" }, {
+    group = group,
+    desc = "useState: rellenar el setter a partir del nombre",
+    -- Tras la sincronización propia de mini.snippets, que retira el texto de ejemplo.
+    callback = function() vim.schedule(M.sync_setter) end,
+  })
   vim.api.nvim_create_autocmd("InsertLeave", {
     group = group,
     desc = "Terminar las plantillas al salir de insertar",

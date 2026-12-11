@@ -471,7 +471,8 @@ ul, ol, li, table, thead, tbody, tr, td, th, form, input, label, select, option,
 textarea, button, a, img, link:css, script:src y meta:vp.
 En JSX/TSX: `rafce`, `rfce`, `rafc`, `rfc`, `us`/useState, `ue`/useEffect,
 `ur`/useRef, `um`/useMemo, `uc`/useCallback, imp y clg. Los hooks requieren
-importar su nombre desde react. Use Ctrl+j en insertar para ver o expandir
+importar su nombre desde react. En `us`/useState, al escribir el nombre en el
+primer campo (`data`) el segundo se rellena solo (`setData`). Use Ctrl+j en insertar para ver o expandir
 plantillas y Ctrl+l/Ctrl+h para pasar entre sus campos. No es Emmet: las
 expresiones como `ul>li*5` no se expanden.
 

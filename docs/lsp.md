@@ -104,6 +104,12 @@ locales no afectan a buffers sin un cliente LSP.
 
 ## Completado
 
+Al elegir una función del completado se inserta con sus paréntesis y un hueco
+por parámetro (`completeFunctionCalls` de `ts_ls`), y sobre el código aparece
+su firma con el parámetro actual subrayado; `Tab` pasa al siguiente y la firma
+se actualiza. También sale al escribir `(` o `,`. Prueba:
+`tests/comprobar_funciones.lua`.
+
 Para generar JSDoc, escriba `/**` en una línea justo encima de la función y
 pulse `Enter`. El servidor debe estar conectado al archivo. Sin servidor,
 `Enter` mantiene la inserción normal de una línea nueva. También puede usar

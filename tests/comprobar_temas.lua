@@ -95,23 +95,26 @@ vim.fn.writefile({ "desconocido" }, state_file)
 assert(theme.read() == "catppuccin", "un estado desconocido no usa el fallback")
 
 require("lazy").load({ plugins = { "fzf-lua", "nvim-tree.lua" } })
-local original_select = vim.ui.select
-local selected_items
-local selected_options
-vim.ui.select = function(items, options, on_choice)
-  selected_items = items
-  selected_options = options
-  on_choice(items[2])
+local fzf = require("fzf-lua")
+local original_exec = fzf.fzf_exec
+local labels, picker
+fzf.fzf_exec = function(contents, options)
+  labels, picker = contents, options
 end
 theme_mapping.callback()
-vim.ui.select = original_select
+fzf.fzf_exec = original_exec
 
-assert(type(selected_items) == "table" and #selected_items == 9, "leader+ut no llama vim.ui.select con nueve temas")
-local labels = {}
-for _, item in ipairs(selected_items) do
-  labels[#labels + 1] = selected_options.format_item(item)
-end
-assert(vim.deep_equal(labels, { "Catppuccin Mocha", "Tokyo Night", "Kanagawa Wave", "Gruvbox Dark", "Rosé Pine", "Everforest Dark", "Nightfox", "One Dark", "VS Code Dark" }), "nombres del selector incorrectos")
+assert(type(labels) == "table" and #labels == #theme.order, "leader+ut no abre el selector con todos los temas")
+assert(labels[1] == "Catppuccin Mocha" and labels[2] == "Catppuccin Macchiato" and vim.tbl_contains(labels, "Dracula") and vim.tbl_contains(labels, "Oxocarbon"), "nombres del selector incorrectos")
+-- Vista previa en vivo: moverse aplica el tema sin guardarlo; Esc lo restaura.
+picker.preview({ "Kanagawa Wave" })
+assert(theme.current == "kanagawa", "la vista previa no aplico Kanagawa")
+assert(vim.fn.readfile(state_file)[1] ~= "kanagawa", "la vista previa no debe guardar el tema")
+picker.winopts.on_close()
+assert(theme.current ~= "kanagawa", "Esc no restauro el tema anterior")
+picker.preview({ "Tokyo Night" })
+picker.actions.enter({ "Tokyo Night" })
+picker.winopts.on_close()
 assert(theme.current == "tokyo", "el selector no aplico Tokyo Night")
 assert(vim.g.colors_name == "tokyonight-night", "el selector no uso la variante night")
 assert(vim.fn.readfile(state_file)[1] == "tokyo", "el selector no persistio el ID tokyo")
@@ -139,20 +142,38 @@ assert(captures.property or captures["variable.member"], "el fixture TSX no ejer
 assert(captures.tag or captures["tag.builtin"], "el fixture TSX no ejercita una etiqueta JSX")
 
 local expected_schemes = {
-  catppuccin = "catppuccin-mocha",
-  tokyo = "tokyonight-night",
+  catppuccin = "catppuccin-mocha", catppuccin_macchiato = "catppuccin-macchiato", catppuccin_frappe = "catppuccin-frappe",
+  tokyo = "tokyonight-night", tokyo_storm = "tokyonight-storm", tokyo_moon = "tokyonight-moon",
   -- kanagawa-wave es el alias de entrada; el plugin registra el nombre
   -- canonico del colorscheme aplicado como "kanagawa".
-  kanagawa = "kanagawa",
-  gruvbox = "gruvbox", rosepine = "rose-pine", everforest = "everforest",
-  nightfox = "nightfox", onedark = "onedark", vscode = "vscode",
+  kanagawa = "kanagawa", kanagawa_dragon = "kanagawa",
+  gruvbox = "gruvbox", gruvbox_soft = "gruvbox", rosepine = "rose-pine", rosepine_moon = "rose-pine",
+  everforest = "everforest", nightfox = "nightfox", onedark = "onedark", onedark_darker = "onedark",
+  vscode = "vscode", dracula = "dracula", nord = "nord", solarized = "solarized", monokai = "monokai-pro",
+  ayu = "ayu", ayu_mirage = "ayu", material = "material", nordic = "nordic", cyberdream = "cyberdream",
+  flexoki = "flexoki", oxocarbon = "oxocarbon",
+  catppuccin_latte = "catppuccin-latte", tokyo_day = "tokyonight-day", kanagawa_lotus = "kanagawa",
+  rosepine_dawn = "rose-pine", gruvbox_light = "gruvbox", everforest_light = "everforest", dayfox = "dayfox",
+  onedark_light = "onedark", vscode_light = "vscode", solarized_light = "solarized", ayu_light = "ayu",
+  flexoki_light = "flexoki",
 }
+local backgrounds = {}
 for _, id in ipairs(theme.order) do
   assert(theme.apply(id) == id, "no se pudo aplicar " .. id)
   assert(vim.g.colors_name == expected_schemes[id], "colorscheme incorrecto para " .. id)
+  -- Las variantes que comparten colorscheme deben distinguirse por su fondo.
+  local bg = highlight("Normal").bg
+  assert(bg and not backgrounds[bg], id .. " no se distingue de otro tema (fondo repetido)")
+  backgrounds[bg] = id
   local ok, err = pcall(assert_semantic_variety, id)
   assert(ok, id .. ": " .. tostring(err))
 end
+
+-- Tras un tema claro, uno oscuro vuelve a fondo oscuro (y al revés).
+theme.apply("catppuccin_latte")
+assert(vim.o.background == "light", "un tema claro no deja background=light")
+theme.apply("catppuccin")
+assert(vim.o.background == "dark", "volver a un tema oscuro no restaura background=dark")
 
 assert(theme.apply("invalido") == "catppuccin", "apply no protege frente a IDs desconocidos")
 assert(vim.g.colors_name == "catppuccin-mocha", "apply no recupera Catppuccin ante un ID desconocido")

@@ -39,6 +39,9 @@ depuración. Tree-sitter y LSP se documentan por separado en
 | ellisonleao/gruvbox.nvim, rose-pine/neovim, neanias/everforest-nvim | Directas | Paletas Gruvbox, Rosé Pine y Everforest |
 | EdenEast/nightfox.nvim | Directa | Paleta Nightfox |
 | navarasu/onedark.nvim, Mofiqul/vscode.nvim | Directas | Paletas One Dark y VS Code |
+| Mofiqul/dracula.nvim, gbprod/nord.nvim, maxmx03/solarized.nvim, loctvl842/monokai-pro.nvim | Directas | Paletas Dracula, Nord, Solarized Dark y Monokai Pro |
+| Shatur/neovim-ayu, marko-cerovac/material.nvim, AlexvZyl/nordic.nvim | Directas | Paletas Ayu, Material Deep Ocean y Nordic |
+| scottmckendry/cyberdream.nvim, kepano/flexoki-neovim, nyoom-engineering/oxocarbon.nvim | Directas | Paletas Cyberdream, Flexoki y Oxocarbon |
 | mini.nvim | Directa | Proporciona únicamente el módulo `mini.pairs` |
 | nvim-ts-autotag | Directa | Gestiona pares de etiquetas mediante Tree-sitter |
 | nvim-lspconfig | Directa | Aporta configuraciones de servidores LSP |

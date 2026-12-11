@@ -6,7 +6,7 @@ function M.navigate(direction)
   end
 
   if vim.snippet.active({ direction = direction }) then
-    return ("<Cmd>lua vim.snippet.jump(%d)<CR>"):format(direction)
+    return ("<Cmd>lua vim.snippet.jump(%d); vim.schedule(require('config.completion').signature)<CR>"):format(direction)
   end
 
   return direction == 1 and "<Tab>" or "<S-Tab>"
@@ -28,6 +28,12 @@ function M.confirm()
   return "<CR>"
 end
 
+-- Firma de la función bajo el cursor (parámetro actual subrayado), sin robar el foco.
+function M.signature()
+  if #vim.lsp.get_clients({ bufnr = 0, method = "textDocument/signatureHelp" }) == 0 then return end
+  vim.lsp.buf.signature_help({ focusable = false, silent = true, close_events = { "InsertLeave", "BufHidden", "CursorMoved" } })
+end
+
 function M.attach(client, bufnr)
   if not client:supports_method("textDocument/completion") then
     return
@@ -47,6 +53,26 @@ function M.attach(client, bufnr)
   vim.lsp.completion.enable(true, client.id, bufnr, {
     autotrigger = true,
   })
+
+  if client:supports_method("textDocument/signatureHelp") then
+    local group = vim.api.nvim_create_augroup("entorno_nvim_signature_" .. bufnr, { clear = true })
+    -- Al aceptar una función (queda el cursor entre paréntesis) y al escribir ( o ,
+    vim.api.nvim_create_autocmd("CompleteDone", {
+      group = group, buffer = bufnr,
+      callback = function()
+        if (vim.v.completed_item or {}).word == nil then return end
+        vim.defer_fn(function()
+          if vim.api.nvim_get_current_line():sub(1, vim.fn.col(".") - 1):match("%($") then M.signature() end
+        end, 60)
+      end,
+    })
+    vim.api.nvim_create_autocmd("InsertCharPre", {
+      group = group, buffer = bufnr,
+      callback = function()
+        if vim.v.char == "(" or vim.v.char == "," then vim.schedule(M.signature) end
+      end,
+    })
+  end
 end
 
 function M.setup()

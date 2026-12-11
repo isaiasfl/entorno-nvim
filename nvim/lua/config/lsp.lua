@@ -214,7 +214,11 @@ M.web_servers = {
       root_dir = typescript_root,
       -- locale: mensajes de error de TypeScript/JavaScript en español.
       init_options = { locale = "es", preferences = { generateReturnInDocTemplate = true } },
-      settings = { typescript = { format = { semicolons = "insert" } } },
+      -- Al elegir una función se inserta con sus paréntesis y un hueco por parámetro.
+      settings = {
+        typescript = { format = { semicolons = "insert" } },
+        completions = { completeFunctionCalls = true },
+      },
     },
   },
   html = {

@@ -44,4 +44,15 @@ return {
   { "EdenEast/nightfox.nvim", lazy = true, opts = {} },
   { "navarasu/onedark.nvim", lazy = true, opts = {} },
   { "Mofiqul/vscode.nvim", lazy = true, opts = { style = "dark" } },
+  -- Temas añadidos después; se cargan solo al elegirlos (ver config/theme.lua).
+  { "Mofiqul/dracula.nvim", lazy = true, opts = {} },
+  { "gbprod/nord.nvim", lazy = true, opts = {} },
+  { "maxmx03/solarized.nvim", lazy = true, opts = {} },
+  { "loctvl842/monokai-pro.nvim", lazy = true, opts = {} },
+  { "Shatur/neovim-ayu", name = "ayu", lazy = true, opts = {} },
+  { "marko-cerovac/material.nvim", lazy = true, opts = {} },
+  { "AlexvZyl/nordic.nvim", lazy = true, opts = {} },
+  { "scottmckendry/cyberdream.nvim", lazy = true, opts = {} },
+  { "kepano/flexoki-neovim", name = "flexoki", lazy = true, opts = {} },
+  { "nyoom-engineering/oxocarbon.nvim", lazy = true },
 }

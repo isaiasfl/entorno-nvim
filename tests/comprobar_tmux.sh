@@ -676,13 +676,20 @@ awk -F '\t' '
 # agente.sh, publica ambos estados y al terminar regresa al selector.
 TEXT_BIN="$WORK_DIR/text-selector-bin"
 mkdir -p "$TEXT_BIN"
-ln -s "$(command -v tmux)" "$TEXT_BIN/tmux"
+# PATH propio: las utilidades del sistema salvo los agentes, que pueden estar
+# instalados en /usr/bin (el menu debe verlos ausentes para marcarlos [--]).
+for system_tool in /usr/bin/*; do
+  tool_name=${system_tool##*/}
+  case "$tool_name" in codex | opencode | pi | claude) continue ;; esac
+  ln -s "$system_tool" "$TEXT_BIN/$tool_name" 2>/dev/null || :
+done
+[ -e "$TEXT_BIN/tmux" ] || ln -s "$(command -v tmux)" "$TEXT_BIN/tmux"
 ln -s "$PROJECT_ROOT/tests/fixtures/tmux/fake-agent.sh" "$TEXT_BIN/claude"
 AGENT_STARTED="$TEXT_BIN/agent-started"
 AGENT_RECEIVED="$TEXT_BIN/agent-received"
 quoted_text_bin=$(printf '%s' "$TEXT_BIN" | sed "s/'/'\\''/g")
 tmux_test send-keys -l -t "$AGENT_PANE" \
-  "PATH='$quoted_text_bin':/usr/bin:/bin SHELL=/bin/sh ENTORNO_TMUX_SOCKET='$SOCKET' ENTORNO_AGENT_SELECTOR_USE_FZF=0 ENTORNO_AGENT_CLAUDE_PROCESS=tee '$quoted_selector'"
+  "PATH='$quoted_text_bin' SHELL=/bin/sh ENTORNO_TMUX_SOCKET='$SOCKET' ENTORNO_AGENT_SELECTOR_USE_FZF=0 ENTORNO_AGENT_CLAUDE_PROCESS=tee '$quoted_selector'"
 tmux_test send-keys -t "$AGENT_PANE" Enter
 wait_for_output "Entorno IA" "$AGENT_PANE"
 [ "$(tmux_test show-option -p -v -t "$AGENT_PANE" @entorno_selector_state)" = ready ] ||
